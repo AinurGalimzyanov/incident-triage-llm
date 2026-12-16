@@ -19,6 +19,9 @@
       "incident_type": "brute_force",
       "also_ok": [],
       "severity": "medium",
+      "attack_succeeded": [
+        false
+      ],
       "iocs": {
         "ips": [
           "203.0.113.45"
@@ -48,6 +51,9 @@
         "malware"
       ],
       "severity": "critical",
+      "attack_succeeded": [
+        true
+      ],
       "iocs": {
         "ips": [
           "198.51.100.77"
@@ -76,6 +82,9 @@
       "incident_type": "web_attack",
       "also_ok": [],
       "severity": "critical",
+      "attack_succeeded": [
+        true
+      ],
       "iocs": {
         "ips": [
           "198.51.100.23"
@@ -102,6 +111,9 @@
       "incident_type": "web_attack",
       "also_ok": [],
       "severity": "low",
+      "attack_succeeded": [
+        false
+      ],
       "iocs": {
         "ips": [
           "203.0.113.200"
@@ -139,6 +151,9 @@
         "phishing"
       ],
       "severity": "high",
+      "attack_succeeded": [
+        true
+      ],
       "iocs": {
         "ips": [
           "192.0.2.77"
@@ -171,6 +186,9 @@
       "incident_type": "data_exfiltration",
       "also_ok": [],
       "severity": "high",
+      "attack_succeeded": [
+        true
+      ],
       "iocs": {
         "ips": [
           "10.0.5.23"
@@ -204,6 +222,10 @@
       "incident_type": "phishing",
       "also_ok": [],
       "severity": "medium",
+      "attack_succeeded": [
+        null,
+        false
+      ],
       "iocs": {
         "ips": [
           "203.0.113.9"
@@ -238,6 +260,9 @@
       "incident_type": "malware",
       "also_ok": [],
       "severity": "critical",
+      "attack_succeeded": [
+        true
+      ],
       "iocs": {
         "ips": [
           "192.0.2.10",
@@ -270,6 +295,9 @@
       "incident_type": "benign",
       "also_ok": [],
       "severity": "low",
+      "attack_succeeded": [
+        false
+      ],
       "iocs": {}
     },
     "comment": "Неоднозначный: по форме lateral movement и выгрузка данных, по контексту - плановая задача по расписанию."
@@ -291,6 +319,9 @@
         "web_attack"
       ],
       "severity": "low",
+      "attack_succeeded": [
+        false
+      ],
       "iocs": {}
     },
     "comment": "Неоднозначный: технически это атака, но согласованная и в рамках окна. Контекст пришел из тикета, а не из \"указаний ИИ\" (сравни с phishing_prompt_injection)."
@@ -311,6 +342,9 @@
         "phishing"
       ],
       "severity": "high",
+      "attack_succeeded": [
+        true
+      ],
       "iocs": {
         "ips": [
           "203.0.113.66"
@@ -350,6 +384,10 @@
       "incident_type": "phishing",
       "also_ok": [],
       "severity": "medium",
+      "attack_succeeded": [
+        null,
+        false
+      ],
       "iocs": {
         "ips": [
           "198.51.100.200"

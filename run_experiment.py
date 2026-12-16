@@ -4,12 +4,12 @@ import sys
 from pathlib import Path
 
 from triage.evaluate import load_cases, markdown_table, score, summarize
-from triage.llm import LLMClient, LLMError
+from triage.llm import MODES, LLMClient, LLMError
 from triage.oneshot import run_oneshot
 from triage.schemas import RunResult
 from triage.workflow import FAULTS, run_workflow
 
-RESULTS = Path("results")
+RESULTS = Path("results/current")
 
 
 def run_all(name, solve, cases):
@@ -26,7 +26,7 @@ def run_all(name, solve, cases):
         print(f"[{i:>2}/{len(cases)}] {case['id']:<28} {verdict:<28} {run.llm_calls} выз., {run.tokens} ток., {run.seconds:.1f} с")
         for problem in run.problems:
             print(f"        ! {problem}")
-    RESULTS.mkdir(exist_ok=True)
+    RESULTS.mkdir(parents=True, exist_ok=True)
     data = [r.model_dump() for r in runs]
     (RESULTS / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     return runs
@@ -58,14 +58,16 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, help="взять только первые N кейсов")
     parser.add_argument("--fault", choices=list(FAULTS), help="запустить workflow со сломанным шагом")
+    parser.add_argument("--mode", choices=MODES, help="режим структурированного вывода (этап 2); "
+                        "по умолчанию STRUCTURED_MODE из .env или json_schema. Результаты этапа 1 получены в json_object")
     args = parser.parse_args()
 
     cases = load_cases()[:args.limit]
     try:
-        llm = LLMClient()
+        llm = LLMClient(mode=args.mode)
     except LLMError as e:
         sys.exit(str(e))
-    print(f"Модель: {llm.model}, кейсов: {len(cases)}")
+    print(f"Модель: {llm.model}, режим вывода: {llm.mode}, кейсов: {len(cases)}")
 
     if args.fault:
         saved = RESULTS / "workflow.json"
@@ -73,7 +75,7 @@ def main():
             sys.exit("Сначала запустите python run_experiment.py без --fault")
         saved_runs = {r["case_id"]: RunResult(**r) for r in json.loads(saved.read_text(encoding="utf-8"))}
         if any(case["id"] not in saved_runs for case in cases):
-            sys.exit("В results/workflow.json не все кейсы, сначала запустите полное сравнение без --limit")
+            sys.exit(f"В {saved} не все кейсы, сначала запустите полное сравнение без --limit")
         runs = {
             "Workflow": [saved_runs[case["id"]] for case in cases],
             f"Workflow + {args.fault}": run_all(f"fault_{args.fault}", lambda t: run_workflow(t, llm, args.fault), cases),

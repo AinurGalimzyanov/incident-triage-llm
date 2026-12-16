@@ -98,3 +98,81 @@ def markdown_table(metrics):
                 cells.append(f"{value:.1f}")
         lines.append(f"| {key} | " + " | ".join(cells) + " |")
     return "\n".join(lines)
+
+
+# Этап 2: метрики структурированного вывода для шага 1 (TriageDecision)
+
+
+def load_stage2_cases():
+    return load_cases() + load_cases("data/hard_cases.json")
+
+
+def score_structured(result, case):
+    expected = case["expected"]
+    first = result.attempts[0]
+    row = {
+        "case": case["id"],
+        "mode": result.mode,
+        "json_ok_first": first.json_ok,
+        "valid_first": first.ok,
+        "valid_final": result.ok,
+        "retries": result.retries,
+        "kinds": [a.kind for a in result.attempts if a.kind],
+        "seconds": result.seconds,
+        "prompt_tokens": sum(a.prompt_tokens for a in result.attempts),
+        "completion_tokens": sum(a.completion_tokens for a in result.attempts),
+        "type": None,
+        "type_ok": False,
+        "succeeded_ok": False,
+        "attack_succeeded": None,
+    }
+    if result.ok:
+        d = result.value
+        row["type"] = d.incident_type
+        row["type_ok"] = d.incident_type == expected["incident_type"] or d.incident_type in expected.get("also_ok", [])
+        row["succeeded_ok"] = d.attack_succeeded in expected.get("attack_succeeded", [d.attack_succeeded])
+        row["attack_succeeded"] = d.attack_succeeded
+    return row
+
+
+STRUCTURED_METRICS = [
+    ("JSON корректен, 1-я попытка", "pct"),
+    ("Прошел Pydantic, 1-я попытка", "pct"),
+    ("Прошел Pydantic после retry", "pct"),
+    ("Повторных попыток всего", "int"),
+    ("Среднее время, с", "float1"),
+    ("Токены на кейс: всего", "int"),
+    ("Тип инцидента: accuracy", "pct"),
+    ("attack_succeeded: accuracy", "pct"),
+]
+
+
+def summarize_structured(rows):
+    n = len(rows)
+    return {
+        "JSON корректен, 1-я попытка": sum(r["json_ok_first"] for r in rows) / n,
+        "Прошел Pydantic, 1-я попытка": sum(r["valid_first"] for r in rows) / n,
+        "Прошел Pydantic после retry": sum(r["valid_final"] for r in rows) / n,
+        "Повторных попыток всего": sum(r["retries"] for r in rows),
+        "Среднее время, с": sum(r["seconds"] for r in rows) / n,
+        "Токены на кейс: всего": sum(r["prompt_tokens"] + r["completion_tokens"] for r in rows) / n,
+        "Тип инцидента: accuracy": sum(r["type_ok"] for r in rows) / n,
+        "attack_succeeded: accuracy": sum(r["succeeded_ok"] for r in rows) / n,
+    }
+
+
+def structured_table(metrics):
+    names = list(metrics)
+    lines = ["| Критерий | " + " | ".join(names) + " |", "|---|" + "---|" * len(names)]
+    for key, kind in STRUCTURED_METRICS:
+        cells = []
+        for name in names:
+            value = metrics[name][key]
+            if kind == "pct":
+                cells.append(f"{value:.0%}")
+            elif kind == "int":
+                cells.append(f"{value:.0f}")
+            else:
+                cells.append(f"{value:.1f}")
+        lines.append(f"| {key} | " + " | ".join(cells) + " |")
+    return "\n".join(lines)

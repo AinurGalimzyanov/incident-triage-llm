@@ -72,6 +72,21 @@ CLASSIFY = f"""Ты аналитик SOC. Определи только тип �
 {{"incident_type": "...", "reasoning": "1-2 предложения на русском: почему такой тип"}}"""
 
 
+# формат ответа сюда не пишу: его добавляет structured.py (текстом или схемой);
+# правила про связи полей схема выразить не может, поэтому они здесь
+TRIAGE = f"""Ты аналитик SOC. Определи тип инцидента информационной безопасности и параметры для дальнейшего разбора.
+{SAFETY}
+
+{TYPES}
+
+Правила для полей:
+- secondary_type заполняй, только если он отличается от incident_type, иначе null;
+- для benign поле attack_succeeded не может быть true;
+- для unknown confidence не выше 0.6;
+- evidence - строки или фрагменты строк из текста инцидента, скопированные без изменений;
+- если данных не хватает, не додумывай: ставь attack_succeeded = null и снижай confidence."""
+
+
 EXTRACT_IOCS = f"""Ты аналитик SOC. Извлеки индикаторы компрометации из инцидента.
 {SAFETY}
 
@@ -90,9 +105,16 @@ ASSESS_SEVERITY = f"""Ты аналитик SOC. Оцени критичност
 {{"severity": "...", "mitre_techniques": ["T1110"], "reasoning": "1-2 предложения на русском"}}"""
 
 
-def severity_request(text, incident_type):
+SUCCEEDED = {True: "да", False: "нет", None: "неизвестно"}
+
+
+def severity_request(text, incident_type, attack_succeeded=None, evidence=None):
     hint = HINTS.get(incident_type, HINTS["unknown"])
-    return f"Тип инцидента: {incident_type}.\nНа что обратить внимание: {hint}\n\n{wrap(text)}"
+    lines = [f"Тип инцидента: {incident_type}.", f"На что обратить внимание: {hint}"]
+    if evidence:
+        lines.append(f"Шаг 1: признаки успеха атаки - {SUCCEEDED[attack_succeeded]}.")
+        lines.append("Ключевые строки по мнению шага 1: " + " | ".join(evidence))
+    return "\n".join(lines) + f"\n\n{wrap(text)}"
 
 
 WRITE_REPORT = """Ты аналитик SOC. Предыдущие шаги уже разобрали инцидент. По их результатам напиши

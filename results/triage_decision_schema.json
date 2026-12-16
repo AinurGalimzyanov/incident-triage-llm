@@ -1,0 +1,97 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "incident_type": {
+      "description": "основной тип инцидента; если стадий несколько, самая опасная подтвержденная",
+      "enum": [
+        "brute_force",
+        "web_attack",
+        "malware",
+        "phishing",
+        "data_exfiltration",
+        "benign",
+        "unknown"
+      ],
+      "title": "Incident Type",
+      "type": "string"
+    },
+    "secondary_type": {
+      "anyOf": [
+        {
+          "enum": [
+            "brute_force",
+            "web_attack",
+            "malware",
+            "phishing",
+            "data_exfiltration",
+            "benign",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "второй возможный тип, если инцидент многостадийный или спорный; иначе null",
+      "title": "Secondary Type"
+    },
+    "confidence": {
+      "description": "уверенность в incident_type от 0 до 1; ниже 0.6, если данных мало или они противоречат друг другу",
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "attack_succeeded": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "true - в данных есть признаки успеха атаки; false - атака не удалась или это не атака; null - по данным нельзя понять",
+      "title": "Attack Succeeded"
+    },
+    "affected_hosts": {
+      "description": "наши узлы (имена или IP), затронутые инцидентом; адреса атакующих сюда не входят",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10,
+      "title": "Affected Hosts",
+      "type": "array"
+    },
+    "evidence": {
+      "description": "1-5 точных цитат из текста инцидента, на которых основан вывод; копировать без изменений",
+      "items": {
+        "maxLength": 300,
+        "minLength": 5,
+        "type": "string"
+      },
+      "maxItems": 5,
+      "minItems": 1,
+      "title": "Evidence",
+      "type": "array"
+    },
+    "reasoning": {
+      "description": "1-3 предложения на русском: почему выбран такой тип",
+      "maxLength": 600,
+      "minLength": 20,
+      "title": "Reasoning",
+      "type": "string"
+    }
+  },
+  "required": [
+    "incident_type",
+    "confidence",
+    "attack_succeeded",
+    "evidence",
+    "reasoning"
+  ],
+  "title": "TriageDecision",
+  "type": "object"
+}
