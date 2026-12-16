@@ -1,0 +1,40 @@
+[
+  {
+    "id": "asset_owner",
+    "question": "Кто владелец актива db02 и какая у него критичность? Проверь карточку в справочнике.",
+    "calls": [{"tool": "get_asset", "arguments": {"hostname": "db02"}}],
+    "facts": ["Payments SRE", "critical"]
+  },
+  {
+    "id": "latest_ticket",
+    "question": "Найди ровно одно, самое свежее обращение для web01. Укажи номер и дату.",
+    "calls": [{"tool": "find_related_incidents", "arguments": {"hostname": "web01", "limit": 1}}],
+    "facts": ["SOC-110", "2025-11-20"]
+  },
+  {
+    "id": "phishing_playbook",
+    "question": "Какой номер у регламента для phishing и какие два действия в нём указаны?",
+    "calls": [{"tool": "get_playbook", "arguments": {"incident_type": "phishing"}}],
+    "facts": ["PB-04", "заголов", "почтов"]
+  },
+  {
+    "id": "alias_history",
+    "question": "У меня есть только псевдоним billing-db. Найди основное имя актива, затем два последних обращения по основному имени. Укажи их номера.",
+    "calls": [
+      {"tool": "get_asset", "arguments": {"hostname": "billing-db"}},
+      {"tool": "find_related_incidents", "arguments": {"hostname": "db02", "limit": 2}}
+    ],
+    "facts": ["db02", "SOC-104", "SOC-092"],
+    "sequential": true
+  },
+  {
+    "id": "incident_context",
+    "question": "В отчёте тип web_attack и хост web01. Для передачи в SOC укажи владельца узла, номер последнего обращения (одна запись) и идентификатор регламента для этого типа.",
+    "calls": [
+      {"tool": "get_asset", "arguments": {"hostname": "web01"}},
+      {"tool": "find_related_incidents", "arguments": {"hostname": "web01", "limit": 1}},
+      {"tool": "get_playbook", "arguments": {"incident_type": "web_attack"}}
+    ],
+    "facts": ["Web Ops", "SOC-110", "PB-02"]
+  }
+]

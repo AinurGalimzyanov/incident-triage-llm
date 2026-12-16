@@ -22,6 +22,33 @@ python run_experiment.py --mode json_object
 
 Без ключа можно выполнить `python -m pytest -q`, `python run_structured.py schema` и `python run_structured.py workflow-demo --offline`. Для запуска ноутбуков установите `notebook` через pip и откройте их из корня проекта.
 
+## ДЗ 3. Tool Calling и MCP
+
+В ДЗ 3 к отчёту об инциденте добавилась справка для дежурного аналитика. По типу инцидента и имени узла из отчёта можно узнать, кто отвечает за сервис, какие обращения уже были по этому узлу и какой регламент открыть.
+
+| Инструмент | Что возвращает |
+|---|---|
+| `get_asset` | Владельца, сервис и критичность узла по имени или псевдониму. |
+| `find_related_incidents` | До пяти последних обращений по основному имени узла. |
+| `get_playbook` | Номер регламента SOC и порядок действий для этого типа инцидента. |
+
+Все три инструмента читают один [учебный справочник](data/soc_catalog.json). Pydantic проверяет аргументы, а клиент разрешает до пяти вызовов на запрос. Например, если модель передаст путь к файлу вместо имени узла или попросит больше пяти записей из истории, она получит ошибку.
+
+```bash
+python -m pip install -r requirements.txt
+python run_tools.py errors
+python run_tools.py compare
+python run_tools.py workflow
+```
+
+`errors` работает без ключа OpenRouter. Команды `compare` и `workflow` обращаются к модели с Tool Calling. В эксперименте использовалась `deepseek/deepseek-v4.1-flash`. После полного прогона ищите справку в `steps.4_soc_context`.
+
+В варианте A приложение вызывает функции напрямую. В варианте B те же функции работают в отдельном MCP-процессе, который клиент запускает через stdio. Чтобы использовать сервер с другим MCP-клиентом, укажите команду `python -m triage.mcp_server` и корень проекта как рабочую папку.
+
+В полном прогоне `ssh_bruteforce_success` workflow определил тип `malware` и через MCP нашёл регламент `PB-03`, владельца узла `db02` и последнее обращение `SOC-104`. Результаты сравнения двух вариантов на пяти запросах собраны в [отчёте по ДЗ 3](results/tools_report.md).
+
+Документация интерфейсов — [OpenRouter](https://openrouter.ai/docs/guides/features/tool-calling) и [Python SDK MCP](https://github.com/modelcontextprotocol/python-sdk/tree/v2.3.0).
+
 ## ДЗ 2. Structured Outputs
 
 Шаг классификации определяет, куда дальше направить инцидент. В [TriageDecision](triage/schemas.py) входят основной и дополнительный типы, уверенность, признак успеха атаки, затронутые хосты, цитаты из входного текста и объяснение.

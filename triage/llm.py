@@ -46,6 +46,7 @@ class Reply:
     prompt_tokens: int = 0
     completion_tokens: int = 0
     seconds: float = 0.0
+    message: dict | None = None
 
 
 def extract_json(text):
@@ -81,8 +82,11 @@ class LLMClient:
             max_retries=2,
         )
 
-    def complete(self, messages, response_format=None):
+    def complete(self, messages, response_format=None, *, tools=None):
         kwargs = {}
+        if tools is not None:
+            kwargs["tools"] = tools
+            kwargs["extra_body"] = {"provider": {"require_parameters": True}}
         if response_format is not None:
             kwargs["response_format"] = response_format
         if response_format and response_format.get("type") == "json_schema":
@@ -94,7 +98,7 @@ class LLMClient:
                 model=self.model,
                 messages=messages,
                 temperature=0,
-                max_tokens=4000,
+                max_tokens=1500 if tools is not None else 4000,
                 **kwargs,
             )
         except (openai.BadRequestError, openai.NotFoundError) as e:
@@ -106,11 +110,15 @@ class LLMClient:
         if not response.choices:
             raise LLMError(f"пустой ответ API: {getattr(response, 'error', None)}")
         usage = response.usage
+        message = response.choices[0].message
         return Reply(
-            text=response.choices[0].message.content or "",
+            text=message.content or "",
             prompt_tokens=getattr(usage, "prompt_tokens", 0) or 0,
             completion_tokens=getattr(usage, "completion_tokens", 0) or 0,
             seconds=time.time() - start,
+            message=message.model_dump(
+                include={"role", "content", "tool_calls", "reasoning_details"}, exclude_none=True
+            ) if tools is not None else None,
         )
 
     def ask_json(self, system, user, schema, usage, context=None, format_in_prompt=True):
