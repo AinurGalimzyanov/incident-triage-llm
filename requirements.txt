@@ -3,3 +3,5 @@ pydantic==2.13.4
 python-dotenv==1.2.2
 pytest==9.1.1
 mcp==2.3.0
+matplotlib==3.10.8
+fastembed==0.9.1

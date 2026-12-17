@@ -2,6 +2,7 @@ import os
 import threading
 import time
 from dataclasses import dataclass, field
+from urllib.parse import urlsplit
 
 import openai
 from dotenv import load_dotenv
@@ -66,31 +67,37 @@ def looks_like_unsupported(error):
 
 
 class LLMClient:
-    def __init__(self, model=None, mode=None):
-        api_key = os.getenv("OPENROUTER_API_KEY")
-        if not api_key:
-            raise LLMError("Нет OPENROUTER_API_KEY, создайте .env по образцу .env.example")
+    def __init__(self, model=None, mode=None, *, local_url=None):
+        self.openrouter = local_url is None
+        if self.openrouter:
+            api_key = os.getenv("OPENROUTER_API_KEY")
+            if not api_key:
+                raise LLMError("Нет OPENROUTER_API_KEY, создайте .env по образцу .env.example")
+        else:
+            address = urlsplit(local_url)
+            if address.scheme != "http" or address.hostname not in {"127.0.0.1", "localhost", "::1"}:
+                raise LLMError("Локальная модель должна быть доступна по HTTP на loopback-адресе")
+            api_key = "local"
         self.model = model or os.getenv("LLM_MODEL") or DEFAULT_MODEL
         self.mode = mode or os.getenv("STRUCTURED_MODE") or "json_schema"
         if self.mode not in MODES:
             raise LLMError(f"STRUCTURED_MODE должен быть одним из {MODES}")
         self.schema_supported = None
         self.client = OpenAI(
-            base_url="https://openrouter.ai/api/v1",
+            base_url=local_url or "https://openrouter.ai/api/v1",
             api_key=api_key,
             timeout=60,
             max_retries=2,
         )
 
-    def complete(self, messages, response_format=None, *, tools=None):
+    def complete(self, messages, response_format=None, *, tools=None, max_tokens=None):
         kwargs = {}
         if tools is not None:
             kwargs["tools"] = tools
-            kwargs["extra_body"] = {"provider": {"require_parameters": True}}
         if response_format is not None:
             kwargs["response_format"] = response_format
-        if response_format and response_format.get("type") == "json_schema":
-            # отправлять только тем провайдерам модели, которые поддерживают json_schema
+        needs_parameters = tools is not None or (response_format and response_format.get("type") == "json_schema")
+        if self.openrouter and needs_parameters:
             kwargs["extra_body"] = {"provider": {"require_parameters": True}}
         start = time.time()
         try:
@@ -98,7 +105,7 @@ class LLMClient:
                 model=self.model,
                 messages=messages,
                 temperature=0,
-                max_tokens=1500 if tools is not None else 4000,
+                max_tokens=max_tokens or (1500 if tools is not None else 4000),
                 **kwargs,
             )
         except (openai.BadRequestError, openai.NotFoundError) as e:

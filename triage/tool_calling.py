@@ -9,6 +9,7 @@ from .workflow import run_workflow
 
 MAX_CALLS = 5
 MAX_ARGUMENTS = 2000
+TOOL_LIMIT = "исчерпан лимит вызовов инструментов"
 SYSTEM = (
     "Ты помощник аналитика SOC. Используй инструменты для запрошенных фактов из справочника. "
     "Для поиска истории по псевдониму сначала получи основное имя узла через get_asset. "
@@ -32,13 +33,14 @@ async def direct_call(name, arguments):
     return call_tool(name, arguments)
 
 
-async def ask_with_tools(question, llm, definitions, execute):
+async def ask_with_tools(question, llm, definitions, execute, *, system=SYSTEM,
+                         max_calls=MAX_CALLS, number_results=False):
     tools = [{"type": "function", "function": definition} for definition in definitions]
     allowed = {definition["name"] for definition in definitions}
-    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": question}]
+    messages = [{"role": "system", "content": system}, {"role": "user", "content": question}]
     run = ToolRun()
     start = perf_counter()
-    for turn in range(1, MAX_CALLS + 2):
+    for turn in range(1, max_calls + 2):
         run.llm_calls += 1
         try:
             reply = await asyncio.to_thread(llm.complete, messages, tools=tools)
@@ -54,8 +56,8 @@ async def ask_with_tools(question, llm, definitions, execute):
             if not run.answer:
                 run.error = "модель вернула пустой ответ"
             break
-        if len(run.calls) + len(calls) > MAX_CALLS:
-            run.error = "исчерпан лимит вызовов инструментов"
+        if len(run.calls) + len(calls) > max_calls:
+            run.error = TOOL_LIMIT
             break
         messages.append(message)
         for call in calls:
@@ -76,8 +78,9 @@ async def ask_with_tools(question, llm, definitions, execute):
                 else:
                     result = await execute(name, arguments)
             run.calls.append({"turn": turn, "tool": name, "arguments": arguments, "result": result})
+            tool_message = {"record": len(run.calls), **result} if number_results else result
             messages.append({"role": "tool", "tool_call_id": call["id"],
-                             "content": json.dumps(result, ensure_ascii=False)})
+                             "content": json.dumps(tool_message, ensure_ascii=False)})
 
     run.seconds = perf_counter() - start
     return run

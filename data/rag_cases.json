@@ -1,0 +1,20 @@
+[
+  {"id":"ssh_count","kind":"fact","question":"Сколько неудачных входов за какой интервал нужно для IR-SSH-01?","scope":"identity","sources":["access#threshold"],"facts":[["8 отказ","8 неудач","восемь"],["10 минут","десять минут"]]},
+  {"id":"pii_reset","kind":"fact","question":"Кому передают запрос на сброс личного пароля и сколько действует одноразовая ссылка?","scope":"identity","sources":["credentials#reset"],"facts":[["iam"],["24 час","сутки"]]},
+  {"id":"p1_update","kind":"fact","question":"Через какой интервал публикуют обновления статуса открытого P1?","scope":"ops","sources":["handoff#updates"],"facts":[["30 минут","тридцать минут"]]},
+  {"id":"closed_case","kind":"paraphrase","question":"Кто ставит последнюю отметку после проверки, чтобы обращение считалось закрытым?","scope":"ops","sources":["handoff#closure"],"facts":[["владелец обращения","владелец заявки"]]},
+  {"id":"known_backup","kind":"paraphrase","question":"Кого ждут и что делают с алертом, если резервная копия уходит не туда, куда указано в расписании?","scope":"network","sources":["egress#backup"],"facts":[["backup ops"],["открыт","не закры"]]},
+  {"id":"edr_permission","kind":"paraphrase","question":"Чьё решение нужно, чтобы рабочую станцию разрешили отключить от сети?","scope":"endpoint","sources":["edr#isolation"],"facts":[["руководител","руководств"]]},
+  {"id":"ssh_followup","kind":"paraphrase","question":"После серии отказов пользователь всё-таки вошёл. Какой период журнала смотрят?","scope":"identity","sources":["access#successful_login"],"facts":[["30 минут","тридцать минут"]]},
+  {"id":"waf_join","kind":"identifier","question":"Какое поле является ключом сопоставления в WAF-19?","scope":"web","sources":["waf#correlation"],"facts":[["request-id"]]},
+  {"id":"edr_lifetime","kind":"identifier","question":"Каков срок хранения EDR-17?","scope":"endpoint","sources":["edr#evidence"],"facts":[["14 дней","четырнадцать дней"]]},
+  {"id":"mail_queue","kind":"identifier","question":"В регламенте SOC-MAIL какой идентификатор самого письма нужен в обращении?","scope":"mail","sources":["phishing#reporting"],"facts":[["message-id"]]},
+  {"id":"change_code","kind":"identifier","question":"Что означает код CHG-42 у заявки?","scope":"ops","sources":["maintenance#window"],"facts":[["плановое окно","окно плановых работ","плановые работы"]]},
+  {"id":"mail_chain","kind":"multi","question":"Куда занести подозрительное письмо и при скольких получателях запрашивают журнал доставки?","scope":"mail","sources":["phishing#reporting","phishing#delivery"],"facts":[["soc-mail"],["5 пользов","пять пользов","5 получател","пять получател"]]},
+  {"id":"edr_chain","kind":"multi","question":"Кто подтверждает изоляцию станции и сколько дней хранится телеметрия EDR-17?","scope":"endpoint","sources":["edr#isolation","edr#evidence"],"facts":[["руководител"],["14 дней","четырнадцать дней"]]},
+  {"id":"cross_scope","kind":"multi","question":"Для P1 укажите срок первого уведомления и срок хранения EDR-17.","scope":"ops","sources":["handoff#updates","edr#evidence"],"facts":[["10 минут","десять минут"],["14 дней","четырнадцать дней"]]},
+  {"id":"web_close","kind":"multi","question":"Как сопоставить записи WAF и приложения и какую критичность поставить, если все запросы блокировались и утечки нет?","scope":"web","sources":["waf#correlation","waf#blocked"],"facts":[["request-id"],["low","низк"]]},
+  {"id":"outside_weather","kind":"missing","question":"Какая погода ожидается в выходные?","sources":[],"facts":[]},
+  {"id":"no_vendor","kind":"missing","question":"Какой телефон производителя системы EDR-17 для звонка ночью?","scope":"endpoint","sources":[],"facts":[]},
+  {"id":"no_waf_owner","kind":"missing","question":"Как зовут владельца WAF-19 и какой у него добавочный номер?","scope":"web","sources":[],"facts":[]}
+]

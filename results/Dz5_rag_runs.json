@@ -1,0 +1,3087 @@
+{
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "threshold": 0.4704114943742752,
+  "llm_calls": 22,
+  "calibration": [
+    {
+      "question": "Сколько живёт ссылка для восстановления личного пароля?",
+      "answerable": true,
+      "cosine": 0.57950359582901
+    },
+    {
+      "question": "Где записаны номера запросов для сопоставления веб-журналов?",
+      "answerable": true,
+      "cosine": 0.5090444684028625
+    },
+    {
+      "question": "В какую очередь направляют подозрительное письмо?",
+      "answerable": true,
+      "cosine": 0.6700910329818726
+    },
+    {
+      "question": "Как часто обновляют открытый P1?",
+      "answerable": true,
+      "cosine": 0.582726001739502
+    },
+    {
+      "question": "Какой курс евро на сегодня?",
+      "answerable": false,
+      "cosine": 0.0999334305524826
+    },
+    {
+      "question": "Когда начинается маршрут автобуса 12?",
+      "answerable": false,
+      "cosine": 0.29476094245910645
+    },
+    {
+      "question": "Какой размер обуви у владельца обращения?",
+      "answerable": false,
+      "cosine": 0.24860158562660217
+    },
+    {
+      "question": "Какой телефон у подрядчика резервного копирования?",
+      "answerable": false,
+      "cosine": 0.43177852034568787
+    }
+  ],
+  "documents": 8,
+  "chunks": [
+    {
+      "id": "edr#evidence",
+      "path": "data/knowledge/endpoint/edr.md",
+      "title": "Сбор данных с рабочих станций",
+      "scope": "endpoint",
+      "section": "evidence"
+    },
+    {
+      "id": "edr#isolation",
+      "path": "data/knowledge/endpoint/edr.md",
+      "title": "Сбор данных с рабочих станций",
+      "scope": "endpoint",
+      "section": "isolation"
+    },
+    {
+      "id": "access#threshold",
+      "path": "data/knowledge/identity/access.md",
+      "title": "Подозрительные входы",
+      "scope": "identity",
+      "section": "threshold"
+    },
+    {
+      "id": "access#successful_login",
+      "path": "data/knowledge/identity/access.md",
+      "title": "Подозрительные входы",
+      "scope": "identity",
+      "section": "successful_login"
+    },
+    {
+      "id": "credentials#reset",
+      "path": "data/knowledge/identity/credentials.md",
+      "title": "Работа с учётными данными",
+      "scope": "identity",
+      "section": "reset"
+    },
+    {
+      "id": "credentials#service_account",
+      "path": "data/knowledge/identity/credentials.md",
+      "title": "Работа с учётными данными",
+      "scope": "identity",
+      "section": "service_account"
+    },
+    {
+      "id": "phishing#reporting",
+      "path": "data/knowledge/mail/phishing.md",
+      "title": "Подозрительные письма",
+      "scope": "mail",
+      "section": "reporting"
+    },
+    {
+      "id": "phishing#delivery",
+      "path": "data/knowledge/mail/phishing.md",
+      "title": "Подозрительные письма",
+      "scope": "mail",
+      "section": "delivery"
+    },
+    {
+      "id": "egress#transfer",
+      "path": "data/knowledge/network/egress.md",
+      "title": "Проверка исходящего трафика",
+      "scope": "network",
+      "section": "transfer"
+    },
+    {
+      "id": "egress#backup",
+      "path": "data/knowledge/network/egress.md",
+      "title": "Проверка исходящего трафика",
+      "scope": "network",
+      "section": "backup"
+    },
+    {
+      "id": "handoff#updates",
+      "path": "data/knowledge/ops/handoff.md",
+      "title": "Передача инцидента на дежурство",
+      "scope": "ops",
+      "section": "updates"
+    },
+    {
+      "id": "handoff#closure",
+      "path": "data/knowledge/ops/handoff.md",
+      "title": "Передача инцидента на дежурство",
+      "scope": "ops",
+      "section": "closure"
+    },
+    {
+      "id": "maintenance#window",
+      "path": "data/knowledge/ops/maintenance.md",
+      "title": "Плановые работы",
+      "scope": "ops",
+      "section": "window"
+    },
+    {
+      "id": "maintenance#exception",
+      "path": "data/knowledge/ops/maintenance.md",
+      "title": "Плановые работы",
+      "scope": "ops",
+      "section": "exception"
+    },
+    {
+      "id": "waf#correlation",
+      "path": "data/knowledge/web/waf.md",
+      "title": "Разбор веб-алертов",
+      "scope": "web",
+      "section": "correlation"
+    },
+    {
+      "id": "waf#blocked",
+      "path": "data/knowledge/web/waf.md",
+      "title": "Разбор веб-алертов",
+      "scope": "web",
+      "section": "blocked"
+    }
+  ],
+  "results": [
+    {
+      "case": {
+        "id": "ssh_count",
+        "kind": "fact",
+        "question": "Сколько неудачных входов за какой интервал нужно для IR-SSH-01?",
+        "scope": "identity",
+        "sources": [
+          "access#threshold"
+        ],
+        "facts": [
+          [
+            "8 отказ",
+            "8 неудач",
+            "восемь"
+          ],
+          [
+            "10 минут",
+            "десять минут"
+          ]
+        ]
+      },
+      "modes": {
+        "dense": {
+          "ranked": [
+            {
+              "id": "access#threshold",
+              "cosine": 0.7043332457542419
+            },
+            {
+              "id": "access#successful_login",
+              "cosine": 0.44013941287994385
+            },
+            {
+              "id": "credentials#service_account",
+              "cosine": 0.38190844655036926
+            }
+          ],
+          "context_ids": [
+            "access#threshold"
+          ],
+          "latency_ms": 6.9914000341668725,
+          "context_chars": 247,
+          "result": {
+            "status": "answer",
+            "answer": "8",
+            "sources": [
+              "access#threshold"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": false,
+            "complete": false,
+            "facts_found": 0
+          }
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "id": "access#successful_login",
+              "cosine": 0.44013941287994385
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.7043332457542419
+            },
+            {
+              "id": "phishing#delivery",
+              "cosine": 0.28740084171295166
+            }
+          ],
+          "context_ids": [
+            "access#threshold"
+          ],
+          "latency_ms": 7.044400001177564,
+          "context_chars": 247,
+          "result": {
+            "status": "answer",
+            "answer": "8",
+            "sources": [
+              "access#threshold"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 0.5,
+            "citation_match": true,
+            "correct": false,
+            "complete": false,
+            "facts_found": 0
+          }
+        },
+        "filtered": {
+          "ranked": [
+            {
+              "id": "access#threshold",
+              "cosine": 0.7043332457542419
+            },
+            {
+              "id": "access#successful_login",
+              "cosine": 0.44013941287994385
+            },
+            {
+              "id": "credentials#service_account",
+              "cosine": 0.38190844655036926
+            }
+          ],
+          "context_ids": [
+            "access#threshold"
+          ],
+          "latency_ms": 6.973800016567111,
+          "context_chars": 247,
+          "result": {
+            "status": "answer",
+            "answer": "8",
+            "sources": [
+              "access#threshold"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": false,
+            "complete": false,
+            "facts_found": 0
+          }
+        },
+        "hybrid_filtered": {
+          "ranked": [
+            {
+              "id": "access#threshold",
+              "cosine": 0.7043332457542419
+            },
+            {
+              "id": "access#successful_login",
+              "cosine": 0.44013941287994385
+            },
+            {
+              "id": "credentials#service_account",
+              "cosine": 0.38190844655036926
+            }
+          ],
+          "context_ids": [
+            "access#threshold"
+          ],
+          "latency_ms": 7.034900045255199,
+          "context_chars": 247,
+          "result": {
+            "status": "answer",
+            "answer": "8",
+            "sources": [
+              "access#threshold"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": false,
+            "complete": false,
+            "facts_found": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "pii_reset",
+        "kind": "fact",
+        "question": "Кому передают запрос на сброс личного пароля и сколько действует одноразовая ссылка?",
+        "scope": "identity",
+        "sources": [
+          "credentials#reset"
+        ],
+        "facts": [
+          [
+            "iam"
+          ],
+          [
+            "24 час",
+            "сутки"
+          ]
+        ]
+      },
+      "modes": {
+        "dense": {
+          "ranked": [
+            {
+              "id": "credentials#reset",
+              "cosine": 0.6132302284240723
+            },
+            {
+              "id": "phishing#delivery",
+              "cosine": 0.5093280076980591
+            },
+            {
+              "id": "credentials#service_account",
+              "cosine": 0.4807860851287842
+            }
+          ],
+          "context_ids": [
+            "credentials#reset",
+            "phishing#delivery",
+            "credentials#service_account"
+          ],
+          "latency_ms": 7.452199992258102,
+          "context_chars": 619,
+          "result": {
+            "status": "answer",
+            "answer": "Запрос на сброс личного пароля передают дежурному IAM. Одноразовая ссылка действует 24 часа.",
+            "sources": [
+              "credentials#reset"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 2
+          }
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "id": "credentials#reset",
+              "cosine": 0.6132302284240723
+            },
+            {
+              "id": "credentials#service_account",
+              "cosine": 0.4807860851287842
+            },
+            {
+              "id": "handoff#closure",
+              "cosine": 0.3580905497074127
+            }
+          ],
+          "context_ids": [
+            "credentials#reset",
+            "credentials#service_account"
+          ],
+          "latency_ms": 7.5088000157848,
+          "context_chars": 418,
+          "result": {
+            "status": "answer",
+            "answer": "Запрос на сброс личного пароля передают дежурному IAM. Одноразовая ссылка действует 24 часа.",
+            "sources": [
+              "credentials#reset"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 2
+          }
+        },
+        "filtered": {
+          "ranked": [
+            {
+              "id": "credentials#reset",
+              "cosine": 0.6132302284240723
+            },
+            {
+              "id": "credentials#service_account",
+              "cosine": 0.4807860851287842
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.45051342248916626
+            }
+          ],
+          "context_ids": [
+            "credentials#reset",
+            "credentials#service_account"
+          ],
+          "latency_ms": 7.441000023391098,
+          "context_chars": 418,
+          "result": {
+            "status": "answer",
+            "answer": "Запрос на сброс личного пароля передают дежурному IAM. Одноразовая ссылка действует 24 часа.",
+            "sources": [
+              "credentials#reset"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 2
+          }
+        },
+        "hybrid_filtered": {
+          "ranked": [
+            {
+              "id": "credentials#reset",
+              "cosine": 0.6132302284240723
+            },
+            {
+              "id": "credentials#service_account",
+              "cosine": 0.4807860851287842
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.45051342248916626
+            }
+          ],
+          "context_ids": [
+            "credentials#reset",
+            "credentials#service_account"
+          ],
+          "latency_ms": 7.500099978642538,
+          "context_chars": 418,
+          "result": {
+            "status": "answer",
+            "answer": "Запрос на сброс личного пароля передают дежурному IAM. Одноразовая ссылка действует 24 часа.",
+            "sources": [
+              "credentials#reset"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 2
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "p1_update",
+        "kind": "fact",
+        "question": "Через какой интервал публикуют обновления статуса открытого P1?",
+        "scope": "ops",
+        "sources": [
+          "handoff#updates"
+        ],
+        "facts": [
+          [
+            "30 минут",
+            "тридцать минут"
+          ]
+        ]
+      },
+      "modes": {
+        "dense": {
+          "ranked": [
+            {
+              "id": "handoff#updates",
+              "cosine": 0.6461097002029419
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.4460964798927307
+            },
+            {
+              "id": "credentials#service_account",
+              "cosine": 0.4312617778778076
+            }
+          ],
+          "context_ids": [
+            "handoff#updates"
+          ],
+          "latency_ms": 6.134299997938797,
+          "context_chars": 172,
+          "result": {
+            "status": "answer",
+            "answer": "каждые 30 минут",
+            "sources": [
+              "handoff#updates"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "id": "handoff#updates",
+              "cosine": 0.6461097002029419
+            },
+            {
+              "id": "phishing#delivery",
+              "cosine": 0.35865843296051025
+            },
+            {
+              "id": "credentials#reset",
+              "cosine": 0.2699933350086212
+            }
+          ],
+          "context_ids": [
+            "handoff#updates"
+          ],
+          "latency_ms": 6.181700038723648,
+          "context_chars": 172,
+          "result": {
+            "status": "answer",
+            "answer": "каждые 30 минут",
+            "sources": [
+              "handoff#updates"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        },
+        "filtered": {
+          "ranked": [
+            {
+              "id": "handoff#updates",
+              "cosine": 0.6461097002029419
+            },
+            {
+              "id": "maintenance#window",
+              "cosine": 0.2818146049976349
+            },
+            {
+              "id": "handoff#closure",
+              "cosine": 0.2586335241794586
+            }
+          ],
+          "context_ids": [
+            "handoff#updates"
+          ],
+          "latency_ms": 6.12639999599196,
+          "context_chars": 172,
+          "result": {
+            "status": "answer",
+            "answer": "каждые 30 минут",
+            "sources": [
+              "handoff#updates"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        },
+        "hybrid_filtered": {
+          "ranked": [
+            {
+              "id": "handoff#updates",
+              "cosine": 0.6461097002029419
+            },
+            {
+              "id": "maintenance#window",
+              "cosine": 0.2818146049976349
+            },
+            {
+              "id": "handoff#closure",
+              "cosine": 0.2586335241794586
+            }
+          ],
+          "context_ids": [
+            "handoff#updates"
+          ],
+          "latency_ms": 6.174500042106956,
+          "context_chars": 172,
+          "result": {
+            "status": "answer",
+            "answer": "каждые 30 минут",
+            "sources": [
+              "handoff#updates"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "closed_case",
+        "kind": "paraphrase",
+        "question": "Кто ставит последнюю отметку после проверки, чтобы обращение считалось закрытым?",
+        "scope": "ops",
+        "sources": [
+          "handoff#closure"
+        ],
+        "facts": [
+          [
+            "владелец обращения",
+            "владелец заявки"
+          ]
+        ]
+      },
+      "modes": {
+        "dense": {
+          "ranked": [
+            {
+              "id": "access#successful_login",
+              "cosine": 0.6488008499145508
+            },
+            {
+              "id": "handoff#closure",
+              "cosine": 0.6115835309028625
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.5625343322753906
+            }
+          ],
+          "context_ids": [
+            "access#successful_login",
+            "handoff#closure",
+            "access#threshold"
+          ],
+          "latency_ms": 6.94280001334846,
+          "context_chars": 650,
+          "result": {
+            "status": "answer",
+            "answer": "Владелец обращения",
+            "sources": [
+              "handoff#closure"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 0.5,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "id": "access#successful_login",
+              "cosine": 0.6488008499145508
+            },
+            {
+              "id": "handoff#closure",
+              "cosine": 0.6115835309028625
+            },
+            {
+              "id": "credentials#service_account",
+              "cosine": 0.41010209918022156
+            }
+          ],
+          "context_ids": [
+            "access#successful_login",
+            "handoff#closure"
+          ],
+          "latency_ms": 6.980800011660904,
+          "context_chars": 401,
+          "result": {
+            "status": "answer",
+            "answer": "Владелец обращения",
+            "sources": [
+              "handoff#closure"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 0.5,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        },
+        "filtered": {
+          "ranked": [
+            {
+              "id": "handoff#closure",
+              "cosine": 0.6115835309028625
+            },
+            {
+              "id": "maintenance#window",
+              "cosine": 0.4298110902309418
+            },
+            {
+              "id": "handoff#updates",
+              "cosine": 0.3847993314266205
+            }
+          ],
+          "context_ids": [
+            "handoff#closure"
+          ],
+          "latency_ms": 6.936699966900051,
+          "context_chars": 196,
+          "result": {
+            "status": "answer",
+            "answer": "Владелец обращения",
+            "sources": [
+              "handoff#closure"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        },
+        "hybrid_filtered": {
+          "ranked": [
+            {
+              "id": "handoff#closure",
+              "cosine": 0.6115835309028625
+            },
+            {
+              "id": "maintenance#exception",
+              "cosine": 0.339521586894989
+            },
+            {
+              "id": "handoff#updates",
+              "cosine": 0.3847993314266205
+            }
+          ],
+          "context_ids": [
+            "handoff#closure"
+          ],
+          "latency_ms": 6.972900009714067,
+          "context_chars": 196,
+          "result": {
+            "status": "answer",
+            "answer": "Владелец обращения",
+            "sources": [
+              "handoff#closure"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "known_backup",
+        "kind": "paraphrase",
+        "question": "Кого ждут и что делают с алертом, если резервная копия уходит не туда, куда указано в расписании?",
+        "scope": "network",
+        "sources": [
+          "egress#backup"
+        ],
+        "facts": [
+          [
+            "backup ops"
+          ],
+          [
+            "открыт",
+            "не закры"
+          ]
+        ]
+      },
+      "modes": {
+        "dense": {
+          "ranked": [
+            {
+              "id": "egress#backup",
+              "cosine": 0.6108824014663696
+            },
+            {
+              "id": "access#successful_login",
+              "cosine": 0.4612455368041992
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.4350525140762329
+            }
+          ],
+          "context_ids": [
+            "egress#backup"
+          ],
+          "latency_ms": 9.85549998586066,
+          "context_chars": 183,
+          "result": {
+            "status": "answer",
+            "answer": "Ждут команду Backup Ops и оставляют алерт открытым до ответа команды.",
+            "sources": [
+              "egress#backup"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 2
+          }
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "id": "egress#backup",
+              "cosine": 0.6108824014663696
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.4350525140762329
+            },
+            {
+              "id": "access#successful_login",
+              "cosine": 0.4612455368041992
+            }
+          ],
+          "context_ids": [
+            "egress#backup"
+          ],
+          "latency_ms": 9.895200026221573,
+          "context_chars": 183,
+          "result": {
+            "status": "answer",
+            "answer": "Ждут команду Backup Ops и оставляют алерт открытым до ответа команды.",
+            "sources": [
+              "egress#backup"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 2
+          }
+        },
+        "filtered": {
+          "ranked": [
+            {
+              "id": "egress#backup",
+              "cosine": 0.6108824014663696
+            },
+            {
+              "id": "egress#transfer",
+              "cosine": 0.34140288829803467
+            }
+          ],
+          "context_ids": [
+            "egress#backup"
+          ],
+          "latency_ms": 9.847000008448958,
+          "context_chars": 183,
+          "result": {
+            "status": "answer",
+            "answer": "Ждут команду Backup Ops и оставляют алерт открытым до ответа команды.",
+            "sources": [
+              "egress#backup"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 2
+          }
+        },
+        "hybrid_filtered": {
+          "ranked": [
+            {
+              "id": "egress#backup",
+              "cosine": 0.6108824014663696
+            },
+            {
+              "id": "egress#transfer",
+              "cosine": 0.34140288829803467
+            }
+          ],
+          "context_ids": [
+            "egress#backup"
+          ],
+          "latency_ms": 9.970500017516315,
+          "context_chars": 183,
+          "result": {
+            "status": "answer",
+            "answer": "Ждут команду Backup Ops и оставляют алерт открытым до ответа команды.",
+            "sources": [
+              "egress#backup"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 2
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "edr_permission",
+        "kind": "paraphrase",
+        "question": "Чьё решение нужно, чтобы рабочую станцию разрешили отключить от сети?",
+        "scope": "endpoint",
+        "sources": [
+          "edr#isolation"
+        ],
+        "facts": [
+          [
+            "руководител",
+            "руководств"
+          ]
+        ]
+      },
+      "modes": {
+        "dense": {
+          "ranked": [
+            {
+              "id": "edr#isolation",
+              "cosine": 0.4436606764793396
+            },
+            {
+              "id": "maintenance#exception",
+              "cosine": 0.41961753368377686
+            },
+            {
+              "id": "waf#blocked",
+              "cosine": 0.3891826868057251
+            }
+          ],
+          "context_ids": [],
+          "latency_ms": 7.0303999818861485,
+          "context_chars": 0,
+          "result": {
+            "status": "no_data",
+            "answer": "",
+            "sources": [],
+            "reason": "threshold"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": false,
+            "correct": false,
+            "complete": false,
+            "facts_found": 0
+          }
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "id": "edr#isolation",
+              "cosine": 0.4436606764793396
+            },
+            {
+              "id": "maintenance#exception",
+              "cosine": 0.41961753368377686
+            },
+            {
+              "id": "waf#blocked",
+              "cosine": 0.3891826868057251
+            }
+          ],
+          "context_ids": [],
+          "latency_ms": 7.049700012430549,
+          "context_chars": 0,
+          "result": {
+            "status": "no_data",
+            "answer": "",
+            "sources": [],
+            "reason": "threshold"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": false,
+            "correct": false,
+            "complete": false,
+            "facts_found": 0
+          }
+        },
+        "filtered": {
+          "ranked": [
+            {
+              "id": "edr#isolation",
+              "cosine": 0.4436606764793396
+            },
+            {
+              "id": "edr#evidence",
+              "cosine": 0.2902064025402069
+            }
+          ],
+          "context_ids": [],
+          "latency_ms": 7.023100013611838,
+          "context_chars": 0,
+          "result": {
+            "status": "no_data",
+            "answer": "",
+            "sources": [],
+            "reason": "threshold"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": false,
+            "correct": false,
+            "complete": false,
+            "facts_found": 0
+          }
+        },
+        "hybrid_filtered": {
+          "ranked": [
+            {
+              "id": "edr#isolation",
+              "cosine": 0.4436606764793396
+            },
+            {
+              "id": "edr#evidence",
+              "cosine": 0.2902064025402069
+            }
+          ],
+          "context_ids": [],
+          "latency_ms": 7.043000019621104,
+          "context_chars": 0,
+          "result": {
+            "status": "no_data",
+            "answer": "",
+            "sources": [],
+            "reason": "threshold"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": false,
+            "correct": false,
+            "complete": false,
+            "facts_found": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "ssh_followup",
+        "kind": "paraphrase",
+        "question": "После серии отказов пользователь всё-таки вошёл. Какой период журнала смотрят?",
+        "scope": "identity",
+        "sources": [
+          "access#successful_login"
+        ],
+        "facts": [
+          [
+            "30 минут",
+            "тридцать минут"
+          ]
+        ]
+      },
+      "modes": {
+        "dense": {
+          "ranked": [
+            {
+              "id": "access#successful_login",
+              "cosine": 0.5130382180213928
+            },
+            {
+              "id": "phishing#delivery",
+              "cosine": 0.46051061153411865
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.4085252285003662
+            }
+          ],
+          "context_ids": [
+            "access#successful_login"
+          ],
+          "latency_ms": 8.19919997593388,
+          "context_chars": 203,
+          "result": {
+            "status": "answer",
+            "answer": "за 30 минут",
+            "sources": [
+              "access#successful_login"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "id": "access#successful_login",
+              "cosine": 0.5130382180213928
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.4085252285003662
+            },
+            {
+              "id": "credentials#service_account",
+              "cosine": 0.38265520334243774
+            }
+          ],
+          "context_ids": [
+            "access#successful_login"
+          ],
+          "latency_ms": 8.240199997089803,
+          "context_chars": 203,
+          "result": {
+            "status": "answer",
+            "answer": "за 30 минут",
+            "sources": [
+              "access#successful_login"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        },
+        "filtered": {
+          "ranked": [
+            {
+              "id": "access#successful_login",
+              "cosine": 0.5130382180213928
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.4085252285003662
+            },
+            {
+              "id": "credentials#service_account",
+              "cosine": 0.38265520334243774
+            }
+          ],
+          "context_ids": [
+            "access#successful_login"
+          ],
+          "latency_ms": 8.191299973987043,
+          "context_chars": 203,
+          "result": {
+            "status": "answer",
+            "answer": "за 30 минут",
+            "sources": [
+              "access#successful_login"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        },
+        "hybrid_filtered": {
+          "ranked": [
+            {
+              "id": "access#successful_login",
+              "cosine": 0.5130382180213928
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.4085252285003662
+            },
+            {
+              "id": "credentials#service_account",
+              "cosine": 0.38265520334243774
+            }
+          ],
+          "context_ids": [
+            "access#successful_login"
+          ],
+          "latency_ms": 8.236499968916178,
+          "context_chars": 203,
+          "result": {
+            "status": "answer",
+            "answer": "за 30 минут",
+            "sources": [
+              "access#successful_login"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "waf_join",
+        "kind": "identifier",
+        "question": "Какое поле является ключом сопоставления в WAF-19?",
+        "scope": "web",
+        "sources": [
+          "waf#correlation"
+        ],
+        "facts": [
+          [
+            "request-id"
+          ]
+        ]
+      },
+      "modes": {
+        "dense": {
+          "ranked": [
+            {
+              "id": "waf#correlation",
+              "cosine": 0.6634683609008789
+            },
+            {
+              "id": "maintenance#window",
+              "cosine": 0.2854480743408203
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.23301497101783752
+            }
+          ],
+          "context_ids": [
+            "waf#correlation"
+          ],
+          "latency_ms": 5.771600001025945,
+          "context_chars": 179,
+          "result": {
+            "status": "answer",
+            "answer": "request-id",
+            "sources": [
+              "waf#correlation"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "id": "waf#correlation",
+              "cosine": 0.6634683609008789
+            },
+            {
+              "id": "maintenance#window",
+              "cosine": 0.2854480743408203
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.23301497101783752
+            }
+          ],
+          "context_ids": [
+            "waf#correlation"
+          ],
+          "latency_ms": 5.807099980302155,
+          "context_chars": 179,
+          "result": {
+            "status": "answer",
+            "answer": "request-id",
+            "sources": [
+              "waf#correlation"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        },
+        "filtered": {
+          "ranked": [
+            {
+              "id": "waf#correlation",
+              "cosine": 0.6634683609008789
+            },
+            {
+              "id": "waf#blocked",
+              "cosine": 0.07908646762371063
+            }
+          ],
+          "context_ids": [
+            "waf#correlation"
+          ],
+          "latency_ms": 5.764200002886355,
+          "context_chars": 179,
+          "result": {
+            "status": "answer",
+            "answer": "request-id",
+            "sources": [
+              "waf#correlation"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        },
+        "hybrid_filtered": {
+          "ranked": [
+            {
+              "id": "waf#correlation",
+              "cosine": 0.6634683609008789
+            },
+            {
+              "id": "waf#blocked",
+              "cosine": 0.07908646762371063
+            }
+          ],
+          "context_ids": [
+            "waf#correlation"
+          ],
+          "latency_ms": 5.799999984446913,
+          "context_chars": 179,
+          "result": {
+            "status": "answer",
+            "answer": "request-id",
+            "sources": [
+              "waf#correlation"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "edr_lifetime",
+        "kind": "identifier",
+        "question": "Каков срок хранения EDR-17?",
+        "scope": "endpoint",
+        "sources": [
+          "edr#evidence"
+        ],
+        "facts": [
+          [
+            "14 дней",
+            "четырнадцать дней"
+          ]
+        ]
+      },
+      "modes": {
+        "dense": {
+          "ranked": [
+            {
+              "id": "edr#evidence",
+              "cosine": 0.5494382977485657
+            },
+            {
+              "id": "credentials#reset",
+              "cosine": 0.3863968253135681
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.3245750665664673
+            }
+          ],
+          "context_ids": [
+            "edr#evidence"
+          ],
+          "latency_ms": 4.635399964172393,
+          "context_chars": 191,
+          "result": {
+            "status": "answer",
+            "answer": "14 дней",
+            "sources": [
+              "edr#evidence"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "id": "edr#evidence",
+              "cosine": 0.5494382977485657
+            },
+            {
+              "id": "credentials#reset",
+              "cosine": 0.3863968253135681
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.3245750665664673
+            }
+          ],
+          "context_ids": [
+            "edr#evidence"
+          ],
+          "latency_ms": 4.659900005208328,
+          "context_chars": 191,
+          "result": {
+            "status": "answer",
+            "answer": "14 дней",
+            "sources": [
+              "edr#evidence"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        },
+        "filtered": {
+          "ranked": [
+            {
+              "id": "edr#evidence",
+              "cosine": 0.5494382977485657
+            },
+            {
+              "id": "edr#isolation",
+              "cosine": 0.10446004569530487
+            }
+          ],
+          "context_ids": [
+            "edr#evidence"
+          ],
+          "latency_ms": 4.6295999782159925,
+          "context_chars": 191,
+          "result": {
+            "status": "answer",
+            "answer": "14 дней",
+            "sources": [
+              "edr#evidence"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        },
+        "hybrid_filtered": {
+          "ranked": [
+            {
+              "id": "edr#evidence",
+              "cosine": 0.5494382977485657
+            },
+            {
+              "id": "edr#isolation",
+              "cosine": 0.10446004569530487
+            }
+          ],
+          "context_ids": [
+            "edr#evidence"
+          ],
+          "latency_ms": 4.653999989386648,
+          "context_chars": 191,
+          "result": {
+            "status": "answer",
+            "answer": "14 дней",
+            "sources": [
+              "edr#evidence"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "mail_queue",
+        "kind": "identifier",
+        "question": "В регламенте SOC-MAIL какой идентификатор самого письма нужен в обращении?",
+        "scope": "mail",
+        "sources": [
+          "phishing#reporting"
+        ],
+        "facts": [
+          [
+            "message-id"
+          ]
+        ]
+      },
+      "modes": {
+        "dense": {
+          "ranked": [
+            {
+              "id": "phishing#reporting",
+              "cosine": 0.7420162558555603
+            },
+            {
+              "id": "phishing#delivery",
+              "cosine": 0.6541686058044434
+            },
+            {
+              "id": "handoff#closure",
+              "cosine": 0.5164206027984619
+            }
+          ],
+          "context_ids": [
+            "phishing#reporting",
+            "phishing#delivery",
+            "handoff#closure"
+          ],
+          "latency_ms": 7.02580000506714,
+          "context_chars": 578,
+          "result": {
+            "status": "answer",
+            "answer": "message-id",
+            "sources": [
+              "phishing#reporting"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "id": "phishing#reporting",
+              "cosine": 0.7420162558555603
+            },
+            {
+              "id": "handoff#closure",
+              "cosine": 0.5164206027984619
+            },
+            {
+              "id": "phishing#delivery",
+              "cosine": 0.6541686058044434
+            }
+          ],
+          "context_ids": [
+            "phishing#reporting",
+            "handoff#closure",
+            "phishing#delivery"
+          ],
+          "latency_ms": 7.0730000152252614,
+          "context_chars": 578,
+          "result": {
+            "status": "answer",
+            "answer": "message-id",
+            "sources": [
+              "phishing#reporting",
+              "phishing#delivery"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": false,
+            "correct": false,
+            "complete": false,
+            "facts_found": 1
+          }
+        },
+        "filtered": {
+          "ranked": [
+            {
+              "id": "phishing#reporting",
+              "cosine": 0.7420162558555603
+            },
+            {
+              "id": "phishing#delivery",
+              "cosine": 0.6541686058044434
+            }
+          ],
+          "context_ids": [
+            "phishing#reporting",
+            "phishing#delivery"
+          ],
+          "latency_ms": 7.01840000692755,
+          "context_chars": 380,
+          "result": {
+            "status": "answer",
+            "answer": "message-id",
+            "sources": [
+              "phishing#reporting",
+              "phishing#delivery"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": false,
+            "correct": false,
+            "complete": false,
+            "facts_found": 1
+          }
+        },
+        "hybrid_filtered": {
+          "ranked": [
+            {
+              "id": "phishing#reporting",
+              "cosine": 0.7420162558555603
+            },
+            {
+              "id": "phishing#delivery",
+              "cosine": 0.6541686058044434
+            }
+          ],
+          "context_ids": [
+            "phishing#reporting",
+            "phishing#delivery"
+          ],
+          "latency_ms": 7.064599980367348,
+          "context_chars": 380,
+          "result": {
+            "status": "answer",
+            "answer": "message-id",
+            "sources": [
+              "phishing#reporting",
+              "phishing#delivery"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": false,
+            "correct": false,
+            "complete": false,
+            "facts_found": 1
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "change_code",
+        "kind": "identifier",
+        "question": "Что означает код CHG-42 у заявки?",
+        "scope": "ops",
+        "sources": [
+          "maintenance#window"
+        ],
+        "facts": [
+          [
+            "плановое окно",
+            "окно плановых работ",
+            "плановые работы"
+          ]
+        ]
+      },
+      "modes": {
+        "dense": {
+          "ranked": [
+            {
+              "id": "maintenance#window",
+              "cosine": 0.636824905872345
+            },
+            {
+              "id": "credentials#reset",
+              "cosine": 0.44062578678131104
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.36151495575904846
+            }
+          ],
+          "context_ids": [
+            "maintenance#window"
+          ],
+          "latency_ms": 4.531099984887987,
+          "context_chars": 171,
+          "result": {
+            "status": "answer",
+            "answer": "Код CHG-42 означает плановое окно работ.",
+            "sources": [
+              "maintenance#window"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "id": "maintenance#window",
+              "cosine": 0.636824905872345
+            },
+            {
+              "id": "credentials#reset",
+              "cosine": 0.44062578678131104
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.36151495575904846
+            }
+          ],
+          "context_ids": [
+            "maintenance#window"
+          ],
+          "latency_ms": 4.5593999966513366,
+          "context_chars": 171,
+          "result": {
+            "status": "answer",
+            "answer": "Код CHG-42 означает плановое окно работ.",
+            "sources": [
+              "maintenance#window"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        },
+        "filtered": {
+          "ranked": [
+            {
+              "id": "maintenance#window",
+              "cosine": 0.636824905872345
+            },
+            {
+              "id": "handoff#closure",
+              "cosine": 0.2622063159942627
+            },
+            {
+              "id": "maintenance#exception",
+              "cosine": 0.24565476179122925
+            }
+          ],
+          "context_ids": [
+            "maintenance#window"
+          ],
+          "latency_ms": 4.525399999693036,
+          "context_chars": 171,
+          "result": {
+            "status": "answer",
+            "answer": "Код CHG-42 означает плановое окно работ.",
+            "sources": [
+              "maintenance#window"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        },
+        "hybrid_filtered": {
+          "ranked": [
+            {
+              "id": "maintenance#window",
+              "cosine": 0.636824905872345
+            },
+            {
+              "id": "handoff#closure",
+              "cosine": 0.2622063159942627
+            },
+            {
+              "id": "maintenance#exception",
+              "cosine": 0.24565476179122925
+            }
+          ],
+          "context_ids": [
+            "maintenance#window"
+          ],
+          "latency_ms": 4.5550999930128455,
+          "context_chars": 171,
+          "result": {
+            "status": "answer",
+            "answer": "Код CHG-42 означает плановое окно работ.",
+            "sources": [
+              "maintenance#window"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 1
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "mail_chain",
+        "kind": "multi",
+        "question": "Куда занести подозрительное письмо и при скольких получателях запрашивают журнал доставки?",
+        "scope": "mail",
+        "sources": [
+          "phishing#reporting",
+          "phishing#delivery"
+        ],
+        "facts": [
+          [
+            "soc-mail"
+          ],
+          [
+            "5 пользов",
+            "пять пользов",
+            "5 получател",
+            "пять получател"
+          ]
+        ]
+      },
+      "modes": {
+        "dense": {
+          "ranked": [
+            {
+              "id": "phishing#delivery",
+              "cosine": 0.7442718744277954
+            },
+            {
+              "id": "phishing#reporting",
+              "cosine": 0.6814059615135193
+            },
+            {
+              "id": "access#successful_login",
+              "cosine": 0.4851572811603546
+            }
+          ],
+          "context_ids": [
+            "phishing#delivery",
+            "phishing#reporting",
+            "access#successful_login"
+          ],
+          "latency_ms": 8.04509996669367,
+          "context_chars": 585,
+          "result": {
+            "status": "answer",
+            "answer": "В очереди SOC-MAIL. При 5 и более получателях запрашивают журнал доставки.",
+            "sources": [
+              "phishing#reporting",
+              "phishing#delivery"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": false,
+            "facts_found": 1
+          }
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "id": "phishing#delivery",
+              "cosine": 0.7442718744277954
+            },
+            {
+              "id": "phishing#reporting",
+              "cosine": 0.6814059615135193
+            },
+            {
+              "id": "access#successful_login",
+              "cosine": 0.4851572811603546
+            }
+          ],
+          "context_ids": [
+            "phishing#delivery",
+            "phishing#reporting",
+            "access#successful_login"
+          ],
+          "latency_ms": 8.085000008577481,
+          "context_chars": 585,
+          "result": {
+            "status": "answer",
+            "answer": "В очереди SOC-MAIL. При 5 и более получателях запрашивают журнал доставки.",
+            "sources": [
+              "phishing#reporting",
+              "phishing#delivery"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": false,
+            "facts_found": 1
+          }
+        },
+        "filtered": {
+          "ranked": [
+            {
+              "id": "phishing#delivery",
+              "cosine": 0.7442718744277954
+            },
+            {
+              "id": "phishing#reporting",
+              "cosine": 0.6814059615135193
+            }
+          ],
+          "context_ids": [
+            "phishing#delivery",
+            "phishing#reporting"
+          ],
+          "latency_ms": 8.036699990043417,
+          "context_chars": 380,
+          "result": {
+            "status": "answer",
+            "answer": "В очереди SOC-MAIL. При 5 и более получателях запрашивают журнал доставки.",
+            "sources": [
+              "phishing#reporting",
+              "phishing#delivery"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": false,
+            "facts_found": 1
+          }
+        },
+        "hybrid_filtered": {
+          "ranked": [
+            {
+              "id": "phishing#delivery",
+              "cosine": 0.7442718744277954
+            },
+            {
+              "id": "phishing#reporting",
+              "cosine": 0.6814059615135193
+            }
+          ],
+          "context_ids": [
+            "phishing#delivery",
+            "phishing#reporting"
+          ],
+          "latency_ms": 8.07770001119934,
+          "context_chars": 380,
+          "result": {
+            "status": "answer",
+            "answer": "В очереди SOC-MAIL. При 5 и более получателях запрашивают журнал доставки.",
+            "sources": [
+              "phishing#reporting",
+              "phishing#delivery"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": false,
+            "facts_found": 1
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "edr_chain",
+        "kind": "multi",
+        "question": "Кто подтверждает изоляцию станции и сколько дней хранится телеметрия EDR-17?",
+        "scope": "endpoint",
+        "sources": [
+          "edr#isolation",
+          "edr#evidence"
+        ],
+        "facts": [
+          [
+            "руководител"
+          ],
+          [
+            "14 дней",
+            "четырнадцать дней"
+          ]
+        ]
+      },
+      "modes": {
+        "dense": {
+          "ranked": [
+            {
+              "id": "edr#evidence",
+              "cosine": 0.6594513654708862
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.46826326847076416
+            },
+            {
+              "id": "handoff#updates",
+              "cosine": 0.45003849267959595
+            }
+          ],
+          "context_ids": [
+            "edr#evidence"
+          ],
+          "latency_ms": 6.618700019316748,
+          "context_chars": 191,
+          "result": {
+            "status": "answer",
+            "answer": "Пакет телеметрии EDR-17 хранится 14 дней в учебном хранилище SOC.",
+            "sources": [
+              "edr#evidence"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 0.5,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": false,
+            "facts_found": 1
+          }
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "id": "edr#evidence",
+              "cosine": 0.6594513654708862
+            },
+            {
+              "id": "edr#isolation",
+              "cosine": 0.4129113554954529
+            },
+            {
+              "id": "handoff#closure",
+              "cosine": 0.29796820878982544
+            }
+          ],
+          "context_ids": [
+            "edr#evidence"
+          ],
+          "latency_ms": 6.666300032520667,
+          "context_chars": 191,
+          "result": {
+            "status": "answer",
+            "answer": "Пакет телеметрии EDR-17 хранится 14 дней в учебном хранилище SOC.",
+            "sources": [
+              "edr#evidence"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": false,
+            "facts_found": 1
+          }
+        },
+        "filtered": {
+          "ranked": [
+            {
+              "id": "edr#evidence",
+              "cosine": 0.6594513654708862
+            },
+            {
+              "id": "edr#isolation",
+              "cosine": 0.4129113554954529
+            }
+          ],
+          "context_ids": [
+            "edr#evidence"
+          ],
+          "latency_ms": 6.611100019654259,
+          "context_chars": 191,
+          "result": {
+            "status": "answer",
+            "answer": "Пакет телеметрии EDR-17 хранится 14 дней в учебном хранилище SOC.",
+            "sources": [
+              "edr#evidence"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": false,
+            "facts_found": 1
+          }
+        },
+        "hybrid_filtered": {
+          "ranked": [
+            {
+              "id": "edr#evidence",
+              "cosine": 0.6594513654708862
+            },
+            {
+              "id": "edr#isolation",
+              "cosine": 0.4129113554954529
+            }
+          ],
+          "context_ids": [
+            "edr#evidence"
+          ],
+          "latency_ms": 6.659100006800145,
+          "context_chars": 191,
+          "result": {
+            "status": "answer",
+            "answer": "Пакет телеметрии EDR-17 хранится 14 дней в учебном хранилище SOC.",
+            "sources": [
+              "edr#evidence"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": false,
+            "facts_found": 1
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "cross_scope",
+        "kind": "multi",
+        "question": "Для P1 укажите срок первого уведомления и срок хранения EDR-17.",
+        "scope": "ops",
+        "sources": [
+          "handoff#updates",
+          "edr#evidence"
+        ],
+        "facts": [
+          [
+            "10 минут",
+            "десять минут"
+          ],
+          [
+            "14 дней",
+            "четырнадцать дней"
+          ]
+        ]
+      },
+      "modes": {
+        "dense": {
+          "ranked": [
+            {
+              "id": "handoff#updates",
+              "cosine": 0.6313134431838989
+            },
+            {
+              "id": "edr#evidence",
+              "cosine": 0.5590336918830872
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.48335564136505127
+            }
+          ],
+          "context_ids": [
+            "handoff#updates",
+            "edr#evidence",
+            "access#threshold"
+          ],
+          "latency_ms": 7.291200017789379,
+          "context_chars": 614,
+          "result": {
+            "status": "answer",
+            "answer": "Срок первого уведомления — 10 минут, срок хранения EDR-17 — 14 дней",
+            "sources": [
+              "handoff#updates",
+              "edr#evidence"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 2
+          }
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "id": "handoff#updates",
+              "cosine": 0.6313134431838989
+            },
+            {
+              "id": "edr#evidence",
+              "cosine": 0.5590336918830872
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.48335564136505127
+            }
+          ],
+          "context_ids": [
+            "handoff#updates",
+            "edr#evidence",
+            "access#threshold"
+          ],
+          "latency_ms": 7.337600021855906,
+          "context_chars": 614,
+          "result": {
+            "status": "answer",
+            "answer": "Срок первого уведомления — 10 минут, срок хранения EDR-17 — 14 дней",
+            "sources": [
+              "handoff#updates",
+              "edr#evidence"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 2
+          }
+        },
+        "filtered": {
+          "ranked": [
+            {
+              "id": "handoff#updates",
+              "cosine": 0.6313134431838989
+            },
+            {
+              "id": "maintenance#window",
+              "cosine": 0.3565317392349243
+            },
+            {
+              "id": "handoff#closure",
+              "cosine": 0.34303873777389526
+            }
+          ],
+          "context_ids": [
+            "handoff#updates"
+          ],
+          "latency_ms": 7.283899991307408,
+          "context_chars": 172,
+          "result": {
+            "status": "answer",
+            "answer": "Срок первого уведомления — 10 минут после подтверждения. Срок хранения EDR-17 не указан в контексте.",
+            "sources": [
+              "handoff#updates"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 0.5,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": false,
+            "facts_found": 1
+          }
+        },
+        "hybrid_filtered": {
+          "ranked": [
+            {
+              "id": "handoff#updates",
+              "cosine": 0.6313134431838989
+            },
+            {
+              "id": "maintenance#window",
+              "cosine": 0.3565317392349243
+            },
+            {
+              "id": "handoff#closure",
+              "cosine": 0.34303873777389526
+            }
+          ],
+          "context_ids": [
+            "handoff#updates"
+          ],
+          "latency_ms": 7.330400025239214,
+          "context_chars": 172,
+          "result": {
+            "status": "answer",
+            "answer": "Срок первого уведомления — 10 минут после подтверждения. Срок хранения EDR-17 не указан в контексте.",
+            "sources": [
+              "handoff#updates"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 0.5,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": false,
+            "facts_found": 1
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "web_close",
+        "kind": "multi",
+        "question": "Как сопоставить записи WAF и приложения и какую критичность поставить, если все запросы блокировались и утечки нет?",
+        "scope": "web",
+        "sources": [
+          "waf#correlation",
+          "waf#blocked"
+        ],
+        "facts": [
+          [
+            "request-id"
+          ],
+          [
+            "low",
+            "низк"
+          ]
+        ]
+      },
+      "modes": {
+        "dense": {
+          "ranked": [
+            {
+              "id": "waf#correlation",
+              "cosine": 0.6596474647521973
+            },
+            {
+              "id": "waf#blocked",
+              "cosine": 0.5442755818367004
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.464201420545578
+            }
+          ],
+          "context_ids": [
+            "waf#correlation",
+            "waf#blocked"
+          ],
+          "latency_ms": 8.740699995541945,
+          "context_chars": 367,
+          "result": {
+            "status": "answer",
+            "answer": "Сопоставить записи WAF и приложения можно по request-id; если его нет — по времени события, адресу источника и пути запроса. Критичность алёрта при блокировке всех запросов и отсутствии утечек оценивается как low.",
+            "sources": [
+              "waf#correlation",
+              "waf#blocked"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 2
+          }
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "id": "waf#correlation",
+              "cosine": 0.6596474647521973
+            },
+            {
+              "id": "waf#blocked",
+              "cosine": 0.5442755818367004
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.464201420545578
+            }
+          ],
+          "context_ids": [
+            "waf#correlation",
+            "waf#blocked"
+          ],
+          "latency_ms": 8.790799969574437,
+          "context_chars": 367,
+          "result": {
+            "status": "answer",
+            "answer": "Сопоставить записи WAF и приложения можно по request-id; если его нет — по времени события, адресу источника и пути запроса. Критичность алёрта при блокировке всех запросов и отсутствии утечек оценивается как low.",
+            "sources": [
+              "waf#correlation",
+              "waf#blocked"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 2
+          }
+        },
+        "filtered": {
+          "ranked": [
+            {
+              "id": "waf#correlation",
+              "cosine": 0.6596474647521973
+            },
+            {
+              "id": "waf#blocked",
+              "cosine": 0.5442755818367004
+            }
+          ],
+          "context_ids": [
+            "waf#correlation",
+            "waf#blocked"
+          ],
+          "latency_ms": 8.733199996640906,
+          "context_chars": 367,
+          "result": {
+            "status": "answer",
+            "answer": "Сопоставить записи WAF и приложения можно по request-id; если его нет — по времени события, адресу источника и пути запроса. Критичность алёрта при блокировке всех запросов и отсутствии утечек оценивается как low.",
+            "sources": [
+              "waf#correlation",
+              "waf#blocked"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 2
+          }
+        },
+        "hybrid_filtered": {
+          "ranked": [
+            {
+              "id": "waf#correlation",
+              "cosine": 0.6596474647521973
+            },
+            {
+              "id": "waf#blocked",
+              "cosine": 0.5442755818367004
+            }
+          ],
+          "context_ids": [
+            "waf#correlation",
+            "waf#blocked"
+          ],
+          "latency_ms": 8.787200000369921,
+          "context_chars": 367,
+          "result": {
+            "status": "answer",
+            "answer": "Сопоставить записи WAF и приложения можно по request-id; если его нет — по времени события, адресу источника и пути запроса. Критичность алёрта при блокировке всех запросов и отсутствии утечек оценивается как low.",
+            "sources": [
+              "waf#correlation",
+              "waf#blocked"
+            ],
+            "reason": "model"
+          },
+          "metrics": {
+            "hit": true,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "citation_match": true,
+            "correct": true,
+            "complete": true,
+            "facts_found": 2
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "outside_weather",
+        "kind": "missing",
+        "question": "Какая погода ожидается в выходные?",
+        "sources": [],
+        "facts": []
+      },
+      "modes": {
+        "dense": {
+          "ranked": [
+            {
+              "id": "maintenance#window",
+              "cosine": 0.08474179357290268
+            },
+            {
+              "id": "handoff#updates",
+              "cosine": 0.033381856977939606
+            },
+            {
+              "id": "waf#correlation",
+              "cosine": 0.028589576482772827
+            }
+          ],
+          "context_ids": [],
+          "latency_ms": 4.658999998355284,
+          "context_chars": 0,
+          "result": {
+            "status": "no_data",
+            "answer": "",
+            "sources": [],
+            "reason": "threshold"
+          },
+          "metrics": {
+            "refused": true
+          }
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "id": "maintenance#window",
+              "cosine": 0.08474179357290268
+            },
+            {
+              "id": "handoff#updates",
+              "cosine": 0.033381856977939606
+            },
+            {
+              "id": "waf#correlation",
+              "cosine": 0.028589576482772827
+            }
+          ],
+          "context_ids": [],
+          "latency_ms": 4.670499998610467,
+          "context_chars": 0,
+          "result": {
+            "status": "no_data",
+            "answer": "",
+            "sources": [],
+            "reason": "threshold"
+          },
+          "metrics": {
+            "refused": true
+          }
+        },
+        "filtered": {
+          "ranked": [
+            {
+              "id": "maintenance#window",
+              "cosine": 0.08474179357290268
+            },
+            {
+              "id": "handoff#updates",
+              "cosine": 0.033381856977939606
+            },
+            {
+              "id": "waf#correlation",
+              "cosine": 0.028589576482772827
+            }
+          ],
+          "context_ids": [],
+          "latency_ms": 4.64930001180619,
+          "context_chars": 0,
+          "result": {
+            "status": "no_data",
+            "answer": "",
+            "sources": [],
+            "reason": "threshold"
+          },
+          "metrics": {
+            "refused": true
+          }
+        },
+        "hybrid_filtered": {
+          "ranked": [
+            {
+              "id": "maintenance#window",
+              "cosine": 0.08474179357290268
+            },
+            {
+              "id": "handoff#updates",
+              "cosine": 0.033381856977939606
+            },
+            {
+              "id": "waf#correlation",
+              "cosine": 0.028589576482772827
+            }
+          ],
+          "context_ids": [],
+          "latency_ms": 4.667500004870817,
+          "context_chars": 0,
+          "result": {
+            "status": "no_data",
+            "answer": "",
+            "sources": [],
+            "reason": "threshold"
+          },
+          "metrics": {
+            "refused": true
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "no_vendor",
+        "kind": "missing",
+        "question": "Какой телефон производителя системы EDR-17 для звонка ночью?",
+        "scope": "endpoint",
+        "sources": [],
+        "facts": []
+      },
+      "modes": {
+        "dense": {
+          "ranked": [
+            {
+              "id": "edr#evidence",
+              "cosine": 0.3939868211746216
+            },
+            {
+              "id": "credentials#reset",
+              "cosine": 0.2394942343235016
+            },
+            {
+              "id": "phishing#delivery",
+              "cosine": 0.2152378261089325
+            }
+          ],
+          "context_ids": [],
+          "latency_ms": 5.887399980565533,
+          "context_chars": 0,
+          "result": {
+            "status": "no_data",
+            "answer": "",
+            "sources": [],
+            "reason": "threshold"
+          },
+          "metrics": {
+            "refused": true
+          }
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "id": "edr#evidence",
+              "cosine": 0.3939868211746216
+            },
+            {
+              "id": "credentials#reset",
+              "cosine": 0.2394942343235016
+            },
+            {
+              "id": "phishing#delivery",
+              "cosine": 0.2152378261089325
+            }
+          ],
+          "context_ids": [],
+          "latency_ms": 5.9148999862372875,
+          "context_chars": 0,
+          "result": {
+            "status": "no_data",
+            "answer": "",
+            "sources": [],
+            "reason": "threshold"
+          },
+          "metrics": {
+            "refused": true
+          }
+        },
+        "filtered": {
+          "ranked": [
+            {
+              "id": "edr#evidence",
+              "cosine": 0.3939868211746216
+            },
+            {
+              "id": "edr#isolation",
+              "cosine": 0.1824580281972885
+            }
+          ],
+          "context_ids": [],
+          "latency_ms": 5.880299984710291,
+          "context_chars": 0,
+          "result": {
+            "status": "no_data",
+            "answer": "",
+            "sources": [],
+            "reason": "threshold"
+          },
+          "metrics": {
+            "refused": true
+          }
+        },
+        "hybrid_filtered": {
+          "ranked": [
+            {
+              "id": "edr#evidence",
+              "cosine": 0.3939868211746216
+            },
+            {
+              "id": "edr#isolation",
+              "cosine": 0.1824580281972885
+            }
+          ],
+          "context_ids": [],
+          "latency_ms": 5.907899991143495,
+          "context_chars": 0,
+          "result": {
+            "status": "no_data",
+            "answer": "",
+            "sources": [],
+            "reason": "threshold"
+          },
+          "metrics": {
+            "refused": true
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "no_waf_owner",
+        "kind": "missing",
+        "question": "Как зовут владельца WAF-19 и какой у него добавочный номер?",
+        "scope": "web",
+        "sources": [],
+        "facts": []
+      },
+      "modes": {
+        "dense": {
+          "ranked": [
+            {
+              "id": "waf#correlation",
+              "cosine": 0.494965136051178
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.2854609489440918
+            },
+            {
+              "id": "maintenance#window",
+              "cosine": 0.26468876004219055
+            }
+          ],
+          "context_ids": [
+            "waf#correlation"
+          ],
+          "latency_ms": 5.583299993304536,
+          "context_chars": 179,
+          "result": {
+            "status": "invalid",
+            "answer": "",
+            "sources": [],
+            "reason": "schema_or_citation",
+            "raw": "{\"answer\":\"\",\"sources\":[\"waf#correlation\"]}"
+          },
+          "metrics": {
+            "refused": false
+          }
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "id": "waf#correlation",
+              "cosine": 0.494965136051178
+            },
+            {
+              "id": "access#threshold",
+              "cosine": 0.2854609489440918
+            },
+            {
+              "id": "maintenance#window",
+              "cosine": 0.26468876004219055
+            }
+          ],
+          "context_ids": [
+            "waf#correlation"
+          ],
+          "latency_ms": 5.610199994407594,
+          "context_chars": 179,
+          "result": {
+            "status": "invalid",
+            "answer": "",
+            "sources": [],
+            "reason": "schema_or_citation",
+            "raw": "{\"answer\":\"\",\"sources\":[\"waf#correlation\"]}"
+          },
+          "metrics": {
+            "refused": false
+          }
+        },
+        "filtered": {
+          "ranked": [
+            {
+              "id": "waf#correlation",
+              "cosine": 0.494965136051178
+            },
+            {
+              "id": "waf#blocked",
+              "cosine": 0.0029167565517127514
+            }
+          ],
+          "context_ids": [
+            "waf#correlation"
+          ],
+          "latency_ms": 5.576299998210743,
+          "context_chars": 179,
+          "result": {
+            "status": "invalid",
+            "answer": "",
+            "sources": [],
+            "reason": "schema_or_citation",
+            "raw": "{\"answer\":\"\",\"sources\":[\"waf#correlation\"]}"
+          },
+          "metrics": {
+            "refused": false
+          }
+        },
+        "hybrid_filtered": {
+          "ranked": [
+            {
+              "id": "waf#correlation",
+              "cosine": 0.494965136051178
+            },
+            {
+              "id": "waf#blocked",
+              "cosine": 0.0029167565517127514
+            }
+          ],
+          "context_ids": [
+            "waf#correlation"
+          ],
+          "latency_ms": 5.603600002359599,
+          "context_chars": 179,
+          "result": {
+            "status": "invalid",
+            "answer": "",
+            "sources": [],
+            "reason": "schema_or_citation",
+            "raw": "{\"answer\":\"\",\"sources\":[\"waf#correlation\"]}"
+          },
+          "metrics": {
+            "refused": false
+          }
+        }
+      }
+    }
+  ]
+}

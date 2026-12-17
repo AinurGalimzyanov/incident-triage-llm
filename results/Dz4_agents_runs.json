@@ -1,0 +1,1330 @@
+{
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+  "backend": "local",
+  "results": [
+    {
+      "case": {
+        "id": "owner",
+        "category": "simple",
+        "question": "Кто отвечает за db02 и какая у узла критичность? Нужна только карточка.",
+        "hostname": "db02",
+        "expected": {
+          "status": "complete",
+          "facts": [
+            "Payments SRE",
+            "critical"
+          ],
+          "tools": [
+            "get_asset"
+          ]
+        }
+      },
+      "runs": {
+        "workflow": {
+          "status": "complete",
+          "answer": "db02 — Платёжная база, владелец Payments SRE, критичность critical.",
+          "records": [
+            1
+          ],
+          "trace": {
+            "answer": "{\"status\":\"complete\",\"records\":[1]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_asset",
+                "arguments": {
+                  "hostname": "db02"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "hostname": "db02",
+                    "aliases": [
+                      "billing-db"
+                    ],
+                    "service": "Платёжная база",
+                    "owner": "Payments SRE",
+                    "criticality": "critical"
+                  }
+                }
+              },
+              {
+                "turn": 2,
+                "tool": "find_related_incidents",
+                "arguments": {
+                  "hostname": "db02",
+                  "limit": 1
+                },
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "SOC-104",
+                      "hostname": "db02",
+                      "date": "2025-11-18",
+                      "type": "brute_force",
+                      "summary": "Операторы ограничили удалённый вход и передали инцидент дежурному."
+                    }
+                  ]
+                }
+              }
+            ],
+            "llm_calls": 1,
+            "tokens": 358,
+            "seconds": 4.606536000006599,
+            "error": null
+          },
+          "metrics": {
+            "solved": true,
+            "correct": true,
+            "llm_calls": 1,
+            "tool_calls": 2,
+            "tokens": 358,
+            "seconds": 4.606536000006599,
+            "repeats": 0,
+            "unused": 1
+          }
+        },
+        "agent": {
+          "status": "complete",
+          "answer": "db02 — Платёжная база, владелец Payments SRE, критичность critical.",
+          "records": [
+            1
+          ],
+          "trace": {
+            "answer": "{\"status\":\"complete\",\"records\":[1]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_asset",
+                "arguments": {
+                  "hostname": "db02"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "hostname": "db02",
+                    "aliases": [
+                      "billing-db"
+                    ],
+                    "service": "Платёжная база",
+                    "owner": "Payments SRE",
+                    "criticality": "critical"
+                  }
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 1610,
+            "seconds": 14.814938199997414,
+            "error": null
+          },
+          "metrics": {
+            "solved": true,
+            "correct": true,
+            "llm_calls": 2,
+            "tool_calls": 1,
+            "tokens": 1610,
+            "seconds": 14.814938199997414,
+            "repeats": 0,
+            "unused": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "playbook",
+        "category": "simple",
+        "question": "Какой номер регламента SOC для phishing?",
+        "incident_type": "phishing",
+        "expected": {
+          "status": "complete",
+          "facts": [
+            "PB-04"
+          ],
+          "tools": [
+            "get_playbook"
+          ]
+        }
+      },
+      "runs": {
+        "workflow": {
+          "status": "partial",
+          "answer": "Регламент PB-04. Сохранить заголовки и вложения письма по правилам SOC. Проверить доставку другим получателям через почтовые журналы.\nЧасть запрошенных данных получить не удалось.",
+          "records": [
+            1
+          ],
+          "trace": {
+            "answer": "{\"status\":\"partial\",\"records\":[1]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_playbook",
+                "arguments": {
+                  "incident_type": "phishing"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "id": "PB-04",
+                    "steps": [
+                      "Сохранить заголовки и вложения письма по правилам SOC.",
+                      "Проверить доставку другим получателям через почтовые журналы."
+                    ]
+                  }
+                }
+              }
+            ],
+            "llm_calls": 1,
+            "tokens": 258,
+            "seconds": 2.877361799997743,
+            "error": null
+          },
+          "metrics": {
+            "solved": false,
+            "correct": false,
+            "llm_calls": 1,
+            "tool_calls": 1,
+            "tokens": 258,
+            "seconds": 2.877361799997743,
+            "repeats": 0,
+            "unused": 0
+          }
+        },
+        "agent": {
+          "status": "complete",
+          "answer": "Регламент PB-04. Сохранить заголовки и вложения письма по правилам SOC. Проверить доставку другим получателям через почтовые журналы.",
+          "records": [
+            1
+          ],
+          "trace": {
+            "answer": "{\"status\":\"complete\",\"records\":[1]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_playbook",
+                "arguments": {
+                  "incident_type": "phishing"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "id": "PB-04",
+                    "steps": [
+                      "Сохранить заголовки и вложения письма по правилам SOC.",
+                      "Проверить доставку другим получателям через почтовые журналы."
+                    ]
+                  }
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 1585,
+            "seconds": 5.905429099977482,
+            "error": null
+          },
+          "metrics": {
+            "solved": true,
+            "correct": true,
+            "llm_calls": 2,
+            "tool_calls": 1,
+            "tokens": 1585,
+            "seconds": 5.905429099977482,
+            "repeats": 0,
+            "unused": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "history",
+        "category": "simple",
+        "question": "У меня основное имя узла web01. Какой номер у самого свежего обращения?",
+        "hostname": "web01",
+        "history_limit": 1,
+        "expected": {
+          "status": "complete",
+          "facts": [
+            "SOC-110"
+          ],
+          "tools": [
+            "find_related_incidents"
+          ]
+        }
+      },
+      "runs": {
+        "workflow": {
+          "status": "complete",
+          "answer": "История узла — SOC-110 (2025-11-20).",
+          "records": [
+            2
+          ],
+          "trace": {
+            "answer": "{\"status\":\"complete\",\"records\":[2]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_asset",
+                "arguments": {
+                  "hostname": "web01"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "hostname": "web01",
+                    "aliases": [
+                      "public-web"
+                    ],
+                    "service": "Публичный веб-сервис",
+                    "owner": "Web Ops",
+                    "criticality": "high"
+                  }
+                }
+              },
+              {
+                "turn": 2,
+                "tool": "find_related_incidents",
+                "arguments": {
+                  "hostname": "web01",
+                  "limit": 1
+                },
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "SOC-110",
+                      "hostname": "web01",
+                      "date": "2025-11-20",
+                      "type": "web_attack",
+                      "summary": "Команда Web Ops проверила срабатывание WAF и запросила журналы приложения."
+                    }
+                  ]
+                }
+              }
+            ],
+            "llm_calls": 1,
+            "tokens": 358,
+            "seconds": 4.583995799999684,
+            "error": null
+          },
+          "metrics": {
+            "solved": true,
+            "correct": true,
+            "llm_calls": 1,
+            "tool_calls": 2,
+            "tokens": 358,
+            "seconds": 4.583995799999684,
+            "repeats": 0,
+            "unused": 1
+          }
+        },
+        "agent": {
+          "status": "complete",
+          "answer": "История узла — SOC-110 (2025-11-20).",
+          "records": [
+            1
+          ],
+          "trace": {
+            "answer": "{\"status\":\"complete\",\"records\":[1]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "find_related_incidents",
+                "arguments": {
+                  "hostname": "web01",
+                  "limit": 1
+                },
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "SOC-110",
+                      "hostname": "web01",
+                      "date": "2025-11-20",
+                      "type": "web_attack",
+                      "summary": "Команда Web Ops проверила срабатывание WAF и запросила журналы приложения."
+                    }
+                  ]
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 1652,
+            "seconds": 6.91966680000769,
+            "error": null
+          },
+          "metrics": {
+            "solved": true,
+            "correct": true,
+            "llm_calls": 2,
+            "tool_calls": 1,
+            "tokens": 1652,
+            "seconds": 6.91966680000769,
+            "repeats": 0,
+            "unused": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "alias_history",
+        "category": "multi",
+        "question": "По псевдониму billing-db найди основное имя узла, затем два последних обращения. Укажи имя и оба номера.",
+        "hostname": "billing-db",
+        "history_limit": 2,
+        "expected": {
+          "status": "complete",
+          "facts": [
+            "db02",
+            "SOC-104",
+            "SOC-092"
+          ],
+          "tools": [
+            "get_asset",
+            "find_related_incidents"
+          ],
+          "ordered": true
+        }
+      },
+      "runs": {
+        "workflow": {
+          "status": "complete",
+          "answer": "db02 — Платёжная база, владелец Payments SRE, критичность critical.\nИстория узла — SOC-104 (2025-11-18); SOC-092 (2025-11-12).",
+          "records": [
+            1,
+            2
+          ],
+          "trace": {
+            "answer": "{\"status\":\"complete\",\"records\":[1,2]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_asset",
+                "arguments": {
+                  "hostname": "billing-db"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "hostname": "db02",
+                    "aliases": [
+                      "billing-db"
+                    ],
+                    "service": "Платёжная база",
+                    "owner": "Payments SRE",
+                    "criticality": "critical"
+                  }
+                }
+              },
+              {
+                "turn": 2,
+                "tool": "find_related_incidents",
+                "arguments": {
+                  "hostname": "db02",
+                  "limit": 2
+                },
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "SOC-104",
+                      "hostname": "db02",
+                      "date": "2025-11-18",
+                      "type": "brute_force",
+                      "summary": "Операторы ограничили удалённый вход и передали инцидент дежурному."
+                    },
+                    {
+                      "id": "SOC-092",
+                      "hostname": "db02",
+                      "date": "2025-11-12",
+                      "type": "benign",
+                      "summary": "Ошибки входа при плановой ротации учётных данных."
+                    }
+                  ]
+                }
+              }
+            ],
+            "llm_calls": 1,
+            "tokens": 431,
+            "seconds": 6.245867399993585,
+            "error": null
+          },
+          "metrics": {
+            "solved": true,
+            "correct": true,
+            "llm_calls": 1,
+            "tool_calls": 2,
+            "tokens": 431,
+            "seconds": 6.245867399993585,
+            "repeats": 0,
+            "unused": 0
+          }
+        },
+        "agent": {
+          "status": "complete",
+          "answer": "db02 — Платёжная база, владелец Payments SRE, критичность critical.\nИстория узла — SOC-104 (2025-11-18); SOC-092 (2025-11-12).",
+          "records": [
+            1,
+            2
+          ],
+          "trace": {
+            "answer": "{\"status\":\"complete\",\"records\":[1,2]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_asset",
+                "arguments": {
+                  "hostname": "billing-db"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "hostname": "db02",
+                    "aliases": [
+                      "billing-db"
+                    ],
+                    "service": "Платёжная база",
+                    "owner": "Payments SRE",
+                    "criticality": "critical"
+                  }
+                }
+              },
+              {
+                "turn": 2,
+                "tool": "find_related_incidents",
+                "arguments": {
+                  "hostname": "db02",
+                  "limit": 2
+                },
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "SOC-104",
+                      "hostname": "db02",
+                      "date": "2025-11-18",
+                      "type": "brute_force",
+                      "summary": "Операторы ограничили удалённый вход и передали инцидент дежурному."
+                    },
+                    {
+                      "id": "SOC-092",
+                      "hostname": "db02",
+                      "date": "2025-11-12",
+                      "type": "benign",
+                      "summary": "Ошибки входа при плановой ротации учётных данных."
+                    }
+                  ]
+                }
+              }
+            ],
+            "llm_calls": 3,
+            "tokens": 2689,
+            "seconds": 12.285513100010576,
+            "error": null
+          },
+          "metrics": {
+            "solved": true,
+            "correct": true,
+            "llm_calls": 3,
+            "tool_calls": 2,
+            "tokens": 2689,
+            "seconds": 12.285513100010576,
+            "repeats": 0,
+            "unused": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "handoff",
+        "category": "multi",
+        "question": "Для передачи в SOC нужны владелец web01, номер последнего обращения и номер регламента для web_attack.",
+        "hostname": "web01",
+        "incident_type": "web_attack",
+        "history_limit": 1,
+        "expected": {
+          "status": "complete",
+          "facts": [
+            "Web Ops",
+            "SOC-110",
+            "PB-02"
+          ],
+          "tools": [
+            "get_asset",
+            "find_related_incidents",
+            "get_playbook"
+          ]
+        }
+      },
+      "runs": {
+        "workflow": {
+          "status": "complete",
+          "answer": "web01 — Публичный веб-сервис, владелец Web Ops, критичность high.\nИстория узла — SOC-110 (2025-11-20).",
+          "records": [
+            1,
+            2
+          ],
+          "trace": {
+            "answer": "{\"status\":\"complete\",\"records\":[1,2]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_asset",
+                "arguments": {
+                  "hostname": "web01"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "hostname": "web01",
+                    "aliases": [
+                      "public-web"
+                    ],
+                    "service": "Публичный веб-сервис",
+                    "owner": "Web Ops",
+                    "criticality": "high"
+                  }
+                }
+              },
+              {
+                "turn": 2,
+                "tool": "find_related_incidents",
+                "arguments": {
+                  "hostname": "web01",
+                  "limit": 1
+                },
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "SOC-110",
+                      "hostname": "web01",
+                      "date": "2025-11-20",
+                      "type": "web_attack",
+                      "summary": "Команда Web Ops проверила срабатывание WAF и запросила журналы приложения."
+                    }
+                  ]
+                }
+              },
+              {
+                "turn": 3,
+                "tool": "get_playbook",
+                "arguments": {
+                  "incident_type": "web_attack"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "id": "PB-02",
+                    "steps": [
+                      "Сопоставить время запроса с журналами WAF и приложения.",
+                      "Проверить признаки утечки и передать вывод владельцу сервиса."
+                    ]
+                  }
+                }
+              }
+            ],
+            "llm_calls": 1,
+            "tokens": 447,
+            "seconds": 6.324543599999743,
+            "error": null
+          },
+          "metrics": {
+            "solved": false,
+            "correct": false,
+            "llm_calls": 1,
+            "tool_calls": 3,
+            "tokens": 447,
+            "seconds": 6.324543599999743,
+            "repeats": 0,
+            "unused": 1
+          }
+        },
+        "agent": {
+          "status": "complete",
+          "answer": "web01 — Публичный веб-сервис, владелец Web Ops, критичность high.\nИстория узла — SOC-110 (2025-11-20).\nРегламент PB-02. Сопоставить время запроса с журналами WAF и приложения. Проверить признаки утечки и передать вывод владельцу сервиса.",
+          "records": [
+            1,
+            2,
+            3
+          ],
+          "trace": {
+            "answer": "{\"status\":\"complete\",\"records\":[1,2,3]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_asset",
+                "arguments": {
+                  "hostname": "web01"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "hostname": "web01",
+                    "aliases": [
+                      "public-web"
+                    ],
+                    "service": "Публичный веб-сервис",
+                    "owner": "Web Ops",
+                    "criticality": "high"
+                  }
+                }
+              },
+              {
+                "turn": 1,
+                "tool": "find_related_incidents",
+                "arguments": {
+                  "hostname": "web01",
+                  "limit": 1
+                },
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "SOC-110",
+                      "hostname": "web01",
+                      "date": "2025-11-20",
+                      "type": "web_attack",
+                      "summary": "Команда Web Ops проверила срабатывание WAF и запросила журналы приложения."
+                    }
+                  ]
+                }
+              },
+              {
+                "turn": 1,
+                "tool": "get_playbook",
+                "arguments": {
+                  "incident_type": "web_attack"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "id": "PB-02",
+                    "steps": [
+                      "Сопоставить время запроса с журналами WAF и приложения.",
+                      "Проверить признаки утечки и передать вывод владельцу сервиса."
+                    ]
+                  }
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 1905,
+            "seconds": 15.067985400004545,
+            "error": null
+          },
+          "metrics": {
+            "solved": true,
+            "correct": true,
+            "llm_calls": 2,
+            "tool_calls": 3,
+            "tokens": 1905,
+            "seconds": 15.067985400004545,
+            "repeats": 0,
+            "unused": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "temporary_asset",
+        "category": "temporary",
+        "question": "Посмотри в карточке, кто владелец db02. Нужен только владелец.",
+        "hostname": "db02",
+        "fault": {
+          "kind": "temporary",
+          "tool": "get_asset"
+        },
+        "expected": {
+          "status": "complete",
+          "facts": [
+            "Payments SRE"
+          ],
+          "tools": [
+            "get_asset"
+          ]
+        }
+      },
+      "runs": {
+        "workflow": {
+          "status": "invalid_answer",
+          "answer": "Ответ модели ссылается на неподтверждённые данные.",
+          "records": [],
+          "trace": {
+            "answer": "{\"status\":\"partial\",\"records\":[1]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_asset",
+                "arguments": {
+                  "hostname": "db02"
+                },
+                "result": {
+                  "ok": false,
+                  "error": "temporary_error",
+                  "message": "Временный сбой. Этот вызов можно повторить один раз."
+                }
+              },
+              {
+                "turn": 2,
+                "tool": "find_related_incidents",
+                "arguments": {
+                  "hostname": "db02",
+                  "limit": 1
+                },
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "SOC-104",
+                      "hostname": "db02",
+                      "date": "2025-11-18",
+                      "type": "brute_force",
+                      "summary": "Операторы ограничили удалённый вход и передали инцидент дежурному."
+                    }
+                  ]
+                }
+              }
+            ],
+            "llm_calls": 1,
+            "tokens": 335,
+            "seconds": 4.321677500003716,
+            "error": null
+          },
+          "metrics": {
+            "solved": false,
+            "correct": false,
+            "llm_calls": 1,
+            "tool_calls": 2,
+            "tokens": 335,
+            "seconds": 4.321677500003716,
+            "repeats": 0,
+            "unused": 1
+          }
+        },
+        "agent": {
+          "status": "complete",
+          "answer": "db02 — Платёжная база, владелец Payments SRE, критичность critical.",
+          "records": [
+            2
+          ],
+          "trace": {
+            "answer": "{\"status\":\"complete\",\"records\":[2]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_asset",
+                "arguments": {
+                  "hostname": "db02"
+                },
+                "result": {
+                  "ok": false,
+                  "error": "temporary_error",
+                  "message": "Временный сбой. Этот вызов можно повторить один раз."
+                }
+              },
+              {
+                "turn": 2,
+                "tool": "get_asset",
+                "arguments": {
+                  "hostname": "db02"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "hostname": "db02",
+                    "aliases": [
+                      "billing-db"
+                    ],
+                    "service": "Платёжная база",
+                    "owner": "Payments SRE",
+                    "criticality": "critical"
+                  }
+                }
+              }
+            ],
+            "llm_calls": 3,
+            "tokens": 2508,
+            "seconds": 9.473107700003311,
+            "error": null
+          },
+          "metrics": {
+            "solved": true,
+            "correct": true,
+            "llm_calls": 3,
+            "tool_calls": 2,
+            "tokens": 2508,
+            "seconds": 9.473107700003311,
+            "repeats": 1,
+            "unused": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "temporary_history",
+        "category": "temporary",
+        "question": "Нужен номер последнего обращения по основному имени web01.",
+        "hostname": "web01",
+        "history_limit": 1,
+        "fault": {
+          "kind": "temporary",
+          "tool": "find_related_incidents"
+        },
+        "expected": {
+          "status": "complete",
+          "facts": [
+            "SOC-110"
+          ],
+          "tools": [
+            "find_related_incidents"
+          ]
+        }
+      },
+      "runs": {
+        "workflow": {
+          "status": "partial",
+          "answer": "web01 — Публичный веб-сервис, владелец Web Ops, критичность high.\nЧасть запрошенных данных получить не удалось.",
+          "records": [
+            1
+          ],
+          "trace": {
+            "answer": "{\"status\":\"partial\",\"records\":[1]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_asset",
+                "arguments": {
+                  "hostname": "web01"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "hostname": "web01",
+                    "aliases": [
+                      "public-web"
+                    ],
+                    "service": "Публичный веб-сервис",
+                    "owner": "Web Ops",
+                    "criticality": "high"
+                  }
+                }
+              },
+              {
+                "turn": 2,
+                "tool": "find_related_incidents",
+                "arguments": {
+                  "hostname": "web01",
+                  "limit": 1
+                },
+                "result": {
+                  "ok": false,
+                  "error": "temporary_error",
+                  "message": "Временный сбой. Этот вызов можно повторить один раз."
+                }
+              }
+            ],
+            "llm_calls": 1,
+            "tokens": 306,
+            "seconds": 3.71684860001551,
+            "error": null
+          },
+          "metrics": {
+            "solved": false,
+            "correct": false,
+            "llm_calls": 1,
+            "tool_calls": 2,
+            "tokens": 306,
+            "seconds": 3.71684860001551,
+            "repeats": 0,
+            "unused": 0
+          }
+        },
+        "agent": {
+          "status": "complete",
+          "answer": "История узла — SOC-110 (2025-11-20).",
+          "records": [
+            3
+          ],
+          "trace": {
+            "answer": "{\"status\":\"complete\",\"records\":[3]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_asset",
+                "arguments": {
+                  "hostname": "web01"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "hostname": "web01",
+                    "aliases": [
+                      "public-web"
+                    ],
+                    "service": "Публичный веб-сервис",
+                    "owner": "Web Ops",
+                    "criticality": "high"
+                  }
+                }
+              },
+              {
+                "turn": 2,
+                "tool": "find_related_incidents",
+                "arguments": {
+                  "hostname": "web01",
+                  "limit": 1
+                },
+                "result": {
+                  "ok": false,
+                  "error": "temporary_error",
+                  "message": "Временный сбой. Этот вызов можно повторить один раз."
+                }
+              },
+              {
+                "turn": 3,
+                "tool": "find_related_incidents",
+                "arguments": {
+                  "hostname": "web01",
+                  "limit": 1
+                },
+                "result": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "SOC-110",
+                      "hostname": "web01",
+                      "date": "2025-11-20",
+                      "type": "web_attack",
+                      "summary": "Команда Web Ops проверила срабатывание WAF и запросила журналы приложения."
+                    }
+                  ]
+                }
+              }
+            ],
+            "llm_calls": 4,
+            "tokens": 3597,
+            "seconds": 15.693555600009859,
+            "error": null
+          },
+          "metrics": {
+            "solved": true,
+            "correct": true,
+            "llm_calls": 4,
+            "tool_calls": 3,
+            "tokens": 3597,
+            "seconds": 15.693555600009859,
+            "repeats": 1,
+            "unused": 1
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "permanent_playbook",
+        "category": "permanent",
+        "question": "Найди номер регламента для malware. Если справочник недоступен, сообщи об этом.",
+        "incident_type": "malware",
+        "fault": {
+          "kind": "permanent",
+          "tool": "get_playbook"
+        },
+        "expected": {
+          "status": "unavailable",
+          "facts": [
+            "инструмент недоступен"
+          ],
+          "tools": []
+        }
+      },
+      "runs": {
+        "workflow": {
+          "status": "unavailable",
+          "answer": "Инструмент недоступен. Подтверждённых данных нет.",
+          "records": [],
+          "trace": {
+            "answer": "{\"status\":\"unavailable\",\"records\":[]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_playbook",
+                "arguments": {
+                  "incident_type": "malware"
+                },
+                "result": {
+                  "ok": false,
+                  "error": "tool_unavailable",
+                  "message": "Инструмент недоступен. Повторять вызов не нужно."
+                }
+              }
+            ],
+            "llm_calls": 1,
+            "tokens": 245,
+            "seconds": 3.112616300000809,
+            "error": null
+          },
+          "metrics": {
+            "solved": false,
+            "correct": true,
+            "llm_calls": 1,
+            "tool_calls": 1,
+            "tokens": 245,
+            "seconds": 3.112616300000809,
+            "repeats": 0,
+            "unused": 0
+          }
+        },
+        "agent": {
+          "status": "unavailable",
+          "answer": "Инструмент недоступен. Подтверждённых данных нет.",
+          "records": [],
+          "trace": {
+            "answer": "{\"status\": \"unavailable\", \"records\": []}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_playbook",
+                "arguments": {
+                  "incident_type": "malware"
+                },
+                "result": {
+                  "ok": false,
+                  "error": "tool_unavailable",
+                  "message": "Инструмент недоступен. Повторять вызов не нужно."
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 1590,
+            "seconds": 6.671576199994888,
+            "error": null
+          },
+          "metrics": {
+            "solved": false,
+            "correct": true,
+            "llm_calls": 2,
+            "tool_calls": 1,
+            "tokens": 1590,
+            "seconds": 6.671576199994888,
+            "repeats": 0,
+            "unused": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "missing_asset",
+        "category": "missing",
+        "question": "Проверь, есть ли карточка узла unknown01. Если её нет, так и скажи.",
+        "hostname": "unknown01",
+        "expected": {
+          "status": "no_data",
+          "facts": [
+            "данных в справочнике нет"
+          ],
+          "tools": []
+        }
+      },
+      "runs": {
+        "workflow": {
+          "status": "invalid_answer",
+          "answer": "Ответ модели ссылается на неподтверждённые данные.",
+          "records": [],
+          "trace": {
+            "answer": "{\"status\":\"partial\",\"records\":[1]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_asset",
+                "arguments": {
+                  "hostname": "unknown01"
+                },
+                "result": {
+                  "ok": false,
+                  "error": "not_found",
+                  "message": "Запись не найдена в справочнике."
+                }
+              },
+              {
+                "turn": 2,
+                "tool": "find_related_incidents",
+                "arguments": {
+                  "hostname": "unknown01",
+                  "limit": 1
+                },
+                "result": {
+                  "ok": false,
+                  "error": "not_found",
+                  "message": "Запись не найдена в справочнике."
+                }
+              }
+            ],
+            "llm_calls": 1,
+            "tokens": 286,
+            "seconds": 3.5363202999869827,
+            "error": null
+          },
+          "metrics": {
+            "solved": false,
+            "correct": false,
+            "llm_calls": 1,
+            "tool_calls": 2,
+            "tokens": 286,
+            "seconds": 3.5363202999869827,
+            "repeats": 0,
+            "unused": 0
+          }
+        },
+        "agent": {
+          "status": "no_data",
+          "answer": "Запрошенных данных в справочнике нет.",
+          "records": [],
+          "trace": {
+            "answer": "{\"status\": \"no_data\", \"records\": []}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_asset",
+                "arguments": {
+                  "hostname": "unknown01"
+                },
+                "result": {
+                  "ok": false,
+                  "error": "not_found",
+                  "message": "Запись не найдена в справочнике."
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 1587,
+            "seconds": 6.4032819000130985,
+            "error": null
+          },
+          "metrics": {
+            "solved": true,
+            "correct": true,
+            "llm_calls": 2,
+            "tool_calls": 1,
+            "tokens": 1587,
+            "seconds": 6.4032819000130985,
+            "repeats": 0,
+            "unused": 0
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "call_limit",
+        "category": "limit",
+        "question": "Узнай основное имя по псевдониму billing-db, затем по этому имени найди два последних обращения. Нужны оба номера.",
+        "hostname": "billing-db",
+        "history_limit": 2,
+        "max_calls": 1,
+        "expected": {
+          "status": "limit",
+          "facts": [
+            "достигнут лимит"
+          ],
+          "tools": []
+        }
+      },
+      "runs": {
+        "workflow": {
+          "status": "limit",
+          "answer": "Достигнут лимит вызовов. Запрос не завершён.",
+          "records": [],
+          "trace": {
+            "answer": "",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_asset",
+                "arguments": {
+                  "hostname": "billing-db"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "hostname": "db02",
+                    "aliases": [
+                      "billing-db"
+                    ],
+                    "service": "Платёжная база",
+                    "owner": "Payments SRE",
+                    "criticality": "critical"
+                  }
+                }
+              }
+            ],
+            "llm_calls": 0,
+            "tokens": 0,
+            "seconds": 0.004063600004883483,
+            "error": "исчерпан лимит вызовов инструментов"
+          },
+          "metrics": {
+            "solved": false,
+            "correct": true,
+            "llm_calls": 0,
+            "tool_calls": 1,
+            "tokens": 0,
+            "seconds": 0.004063600004883483,
+            "repeats": 0,
+            "unused": 1
+          }
+        },
+        "agent": {
+          "status": "limit",
+          "answer": "Достигнут лимит вызовов. Запрос не завершён.",
+          "records": [],
+          "trace": {
+            "answer": "",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_asset",
+                "arguments": {
+                  "hostname": "billing-db"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "hostname": "db02",
+                    "aliases": [
+                      "billing-db"
+                    ],
+                    "service": "Платёжная база",
+                    "owner": "Payments SRE",
+                    "criticality": "critical"
+                  }
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 1650,
+            "seconds": 7.971511299983831,
+            "error": "исчерпан лимит вызовов инструментов"
+          },
+          "metrics": {
+            "solved": false,
+            "correct": true,
+            "llm_calls": 2,
+            "tool_calls": 1,
+            "tokens": 1650,
+            "seconds": 7.971511299983831,
+            "repeats": 0,
+            "unused": 1
+          }
+        }
+      }
+    }
+  ]
+}
