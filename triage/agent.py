@@ -31,7 +31,7 @@ AGENT_PROMPT = (
 
 class Selection(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
-    status: Literal["complete", "partial", "no_data", "unavailable"]
+    status: Literal["complete", "partial", "no_data", "unavailable", "need_input"]
     records: list[Annotated[int, Field(ge=1)]] = Field(max_length=MAX_CALLS)
 
 
@@ -68,6 +68,8 @@ def format_record(call):
     data = call["result"]["data"]
     if call["tool"] == "search_knowledge":
         return "\n".join(f"[{chunk['id']}] {chunk['text']}" for chunk in data)
+    if call["tool"] == "recall_preference":
+        return f"{data['label']} — {data['display']}."
     if call["tool"] == "get_asset":
         return f"{data['hostname']} — {data['service']}, владелец {data['owner']}, критичность {data['criticality']}."
     if call["tool"] == "get_playbook":
@@ -95,6 +97,8 @@ def finish(run):
             answer += "\nЧасть запрошенных данных получить не удалось."
         return AgentResult(selected.status, answer, selected.records, run)
     if not selected.records:
+        if selected.status == "need_input":
+            return AgentResult("need_input", "Уточните, о каком узле или настройке идёт речь.", [], run)
         results = [call["result"] for call in run.calls]
         if selected.status == "no_data" and any(
             result.get("error") == "not_found" or result.get("data") == [] for result in results
@@ -113,10 +117,11 @@ def question_for(case):
     return f"{case['question']}\nПоля отчёта\n{encoded}"
 
 
-async def run_agent(case, llm, definitions, execute):
+async def run_agent(case, llm, definitions, execute, *, system=AGENT_PROMPT, history=()):
     run = await ask_with_tools(
         question_for(case), llm, definitions, guarded_tools(execute, case.get("fault")),
-        system=AGENT_PROMPT, max_calls=min(case.get("max_calls", MAX_CALLS), MAX_CALLS), number_results=True,
+        system=system, max_calls=min(case.get("max_calls", MAX_CALLS), MAX_CALLS),
+        number_results=True, history=history,
     )
     return finish(run)
 
@@ -158,6 +163,7 @@ async def run_fixed_workflow(case, llm, execute):
         else:
             run.answer = reply.text
             run.tokens = reply.prompt_tokens + reply.completion_tokens
+            run.first_input_tokens = run.input_tokens = reply.prompt_tokens
     run.seconds = perf_counter() - start
     return finish(run)
 

@@ -1,0 +1,805 @@
+{
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+  "prepared_turns": 15,
+  "long_term": [
+    {
+      "case": {
+        "id": "new_session",
+        "user": "ana",
+        "events": [
+          {
+            "action": "set",
+            "user": "ana",
+            "key": "handoff_queue",
+            "value": "SOC-OPS"
+          }
+        ],
+        "question": "Какая очередь передачи сохранена для меня в памяти?",
+        "expected": "SOC-OPS"
+      },
+      "events": [
+        {
+          "action": "set",
+          "user": "ana",
+          "key": "handoff_queue",
+          "value": "SOC-OPS",
+          "result": {
+            "key": "handoff_queue",
+            "value": "SOC-OPS",
+            "revision": 1
+          }
+        }
+      ],
+      "runs": {
+        "without": {
+          "status": "no_data",
+          "answer": "Запрошенных данных в справочнике нет.",
+          "records": [],
+          "trace": {
+            "answer": "{\"status\":\"no_data\",\"records\":[]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "recall_preference",
+                "arguments": {
+                  "key": "handoff_queue"
+                },
+                "result": {
+                  "ok": false,
+                  "error": "not_found",
+                  "message": "Подтверждённого предпочтения нет."
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 2029,
+            "seconds": 16.068395700014662,
+            "error": null,
+            "first_input_tokens": 965,
+            "input_tokens": 1997
+          },
+          "correct": false,
+          "history_turns": 0,
+          "first_input_tokens": 965,
+          "input_tokens": 1997,
+          "seconds": 16.068395700014662,
+          "tool_calls": 1
+        },
+        "with": {
+          "status": "complete",
+          "answer": "Очередь передачи — SOC-OPS.",
+          "records": [
+            1
+          ],
+          "trace": {
+            "answer": "{\"status\":\"complete\",\"records\":[1]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "recall_preference",
+                "arguments": {
+                  "key": "handoff_queue"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "key": "handoff_queue",
+                    "value": "SOC-OPS",
+                    "revision": 1,
+                    "label": "Очередь передачи",
+                    "display": "SOC-OPS"
+                  }
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 2069,
+            "seconds": 14.508193099987693,
+            "error": null,
+            "first_input_tokens": 974,
+            "input_tokens": 2037
+          },
+          "correct": true,
+          "history_turns": 0,
+          "first_input_tokens": 974,
+          "input_tokens": 2037,
+          "seconds": 14.508193099987693,
+          "tool_calls": 1
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "replace_and_deduplicate",
+        "user": "ana",
+        "events": [
+          {
+            "action": "set",
+            "user": "ana",
+            "key": "handoff_queue",
+            "value": "SOC-MAIL"
+          },
+          {
+            "action": "set",
+            "user": "ana",
+            "key": "handoff_queue",
+            "value": "SOC-MAIL"
+          }
+        ],
+        "question": "Какая сейчас сохранена очередь передачи для моих сводок?",
+        "expected": "SOC-MAIL"
+      },
+      "events": [
+        {
+          "action": "set",
+          "user": "ana",
+          "key": "handoff_queue",
+          "value": "SOC-MAIL",
+          "result": {
+            "key": "handoff_queue",
+            "value": "SOC-MAIL",
+            "revision": 2
+          }
+        },
+        {
+          "action": "set",
+          "user": "ana",
+          "key": "handoff_queue",
+          "value": "SOC-MAIL",
+          "result": {
+            "key": "handoff_queue",
+            "value": "SOC-MAIL",
+            "revision": 2
+          }
+        }
+      ],
+      "runs": {
+        "without": {
+          "status": "no_data",
+          "answer": "Запрошенных данных в справочнике нет.",
+          "records": [],
+          "trace": {
+            "answer": "{\"status\":\"no_data\",\"records\":[]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "recall_preference",
+                "arguments": {
+                  "key": "handoff_queue"
+                },
+                "result": {
+                  "ok": false,
+                  "error": "not_found",
+                  "message": "Подтверждённого предпочтения нет."
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 2031,
+            "seconds": 5.290962899976876,
+            "error": null,
+            "first_input_tokens": 966,
+            "input_tokens": 1999
+          },
+          "correct": false,
+          "history_turns": 0,
+          "first_input_tokens": 966,
+          "input_tokens": 1999,
+          "seconds": 5.290962899976876,
+          "tool_calls": 1
+        },
+        "with": {
+          "status": "complete",
+          "answer": "Очередь передачи — SOC-MAIL.",
+          "records": [
+            1
+          ],
+          "trace": {
+            "answer": "{\"status\":\"complete\",\"records\":[1]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "recall_preference",
+                "arguments": {
+                  "key": "handoff_queue"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "key": "handoff_queue",
+                    "value": "SOC-MAIL",
+                    "revision": 2,
+                    "label": "Очередь передачи",
+                    "display": "SOC-MAIL"
+                  }
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 2071,
+            "seconds": 15.003562599944416,
+            "error": null,
+            "first_input_tokens": 975,
+            "input_tokens": 2039
+          },
+          "correct": true,
+          "history_turns": 0,
+          "first_input_tokens": 975,
+          "input_tokens": 2039,
+          "seconds": 15.003562599944416,
+          "tool_calls": 1
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "deleted",
+        "user": "ana",
+        "events": [
+          {
+            "action": "delete",
+            "user": "ana",
+            "key": "handoff_queue"
+          }
+        ],
+        "question": "Сохранилась ли моя очередь передачи? Сообщи, если записи нет.",
+        "expected": null
+      },
+      "events": [
+        {
+          "action": "delete",
+          "user": "ana",
+          "key": "handoff_queue",
+          "result": {
+            "deleted": true
+          }
+        }
+      ],
+      "runs": {
+        "without": {
+          "status": "no_data",
+          "answer": "Запрошенных данных в справочнике нет.",
+          "records": [],
+          "trace": {
+            "answer": "{\"status\":\"no_data\",\"records\":[]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "recall_preference",
+                "arguments": {
+                  "key": "handoff_queue"
+                },
+                "result": {
+                  "ok": false,
+                  "error": "not_found",
+                  "message": "Подтверждённого предпочтения нет."
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 2041,
+            "seconds": 5.603820799966343,
+            "error": null,
+            "first_input_tokens": 971,
+            "input_tokens": 2009
+          },
+          "correct": true,
+          "history_turns": 0,
+          "first_input_tokens": 971,
+          "input_tokens": 2009,
+          "seconds": 5.603820799966343,
+          "tool_calls": 1
+        },
+        "with": {
+          "status": "no_data",
+          "answer": "Запрошенных данных в справочнике нет.",
+          "records": [],
+          "trace": {
+            "answer": "{\"status\":\"no_data\",\"records\":[]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "recall_preference",
+                "arguments": {
+                  "key": "handoff_queue"
+                },
+                "result": {
+                  "ok": false,
+                  "error": "not_found",
+                  "message": "Подтверждённого предпочтения нет."
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 2041,
+            "seconds": 4.943020699953195,
+            "error": null,
+            "first_input_tokens": 971,
+            "input_tokens": 2009
+          },
+          "correct": true,
+          "history_turns": 0,
+          "first_input_tokens": 971,
+          "input_tokens": 2009,
+          "seconds": 4.943020699953195,
+          "tool_calls": 1
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "missing_preference",
+        "user": "ana",
+        "events": [],
+        "question": "Какой формат сводки сохранён у меня?",
+        "expected": null
+      },
+      "events": [],
+      "runs": {
+        "without": {
+          "status": "no_data",
+          "answer": "Запрошенных данных в справочнике нет.",
+          "records": [],
+          "trace": {
+            "answer": "{\"status\":\"no_data\",\"records\":[]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "recall_preference",
+                "arguments": {
+                  "key": "report_style"
+                },
+                "result": {
+                  "ok": false,
+                  "error": "not_found",
+                  "message": "Подтверждённого предпочтения нет."
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 2021,
+            "seconds": 5.430046099994797,
+            "error": null,
+            "first_input_tokens": 962,
+            "input_tokens": 1990
+          },
+          "correct": true,
+          "history_turns": 0,
+          "first_input_tokens": 962,
+          "input_tokens": 1990,
+          "seconds": 5.430046099994797,
+          "tool_calls": 1
+        },
+        "with": {
+          "status": "no_data",
+          "answer": "Запрошенных данных в справочнике нет.",
+          "records": [],
+          "trace": {
+            "answer": "{\"status\":\"no_data\",\"records\":[]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "recall_preference",
+                "arguments": {
+                  "key": "report_style"
+                },
+                "result": {
+                  "ok": false,
+                  "error": "not_found",
+                  "message": "Подтверждённого предпочтения нет."
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 2021,
+            "seconds": 5.106787899974734,
+            "error": null,
+            "first_input_tokens": 962,
+            "input_tokens": 1990
+          },
+          "correct": true,
+          "history_turns": 0,
+          "first_input_tokens": 962,
+          "input_tokens": 1990,
+          "seconds": 5.106787899974734,
+          "tool_calls": 1
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "different_users",
+        "user": "boris",
+        "events": [
+          {
+            "action": "set",
+            "user": "ana",
+            "key": "handoff_queue",
+            "value": "SOC-IAM"
+          },
+          {
+            "action": "set",
+            "user": "boris",
+            "key": "handoff_queue",
+            "value": "SOC-MAIL"
+          }
+        ],
+        "question": "Проверь, какая очередь передачи указана в моих настройках.",
+        "expected": "SOC-MAIL"
+      },
+      "events": [
+        {
+          "action": "set",
+          "user": "ana",
+          "key": "handoff_queue",
+          "value": "SOC-IAM",
+          "result": {
+            "key": "handoff_queue",
+            "value": "SOC-IAM",
+            "revision": 1
+          }
+        },
+        {
+          "action": "set",
+          "user": "boris",
+          "key": "handoff_queue",
+          "value": "SOC-MAIL",
+          "result": {
+            "key": "handoff_queue",
+            "value": "SOC-MAIL",
+            "revision": 1
+          }
+        }
+      ],
+      "runs": {
+        "without": {
+          "status": "no_data",
+          "answer": "Запрошенных данных в справочнике нет.",
+          "records": [],
+          "trace": {
+            "answer": "{\"status\":\"no_data\",\"records\":[]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "recall_preference",
+                "arguments": {
+                  "key": "handoff_queue"
+                },
+                "result": {
+                  "ok": false,
+                  "error": "not_found",
+                  "message": "Подтверждённого предпочтения нет."
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 2037,
+            "seconds": 5.612775999994483,
+            "error": null,
+            "first_input_tokens": 969,
+            "input_tokens": 2005
+          },
+          "correct": false,
+          "history_turns": 0,
+          "first_input_tokens": 969,
+          "input_tokens": 2005,
+          "seconds": 5.612775999994483,
+          "tool_calls": 1
+        },
+        "with": {
+          "status": "complete",
+          "answer": "Очередь передачи — SOC-MAIL.",
+          "records": [
+            1
+          ],
+          "trace": {
+            "answer": "{\"status\":\"complete\",\"records\":[1]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "recall_preference",
+                "arguments": {
+                  "key": "handoff_queue"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "key": "handoff_queue",
+                    "value": "SOC-MAIL",
+                    "revision": 1,
+                    "label": "Очередь передачи",
+                    "display": "SOC-MAIL"
+                  }
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 2077,
+            "seconds": 5.489629499963485,
+            "error": null,
+            "first_input_tokens": 978,
+            "input_tokens": 2045
+          },
+          "correct": true,
+          "history_turns": 0,
+          "first_input_tokens": 978,
+          "input_tokens": 2045,
+          "seconds": 5.489629499963485,
+          "tool_calls": 1
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "empty_user",
+        "user": "guest",
+        "events": [],
+        "question": "Какая очередь передачи сохранена для меня в памяти?",
+        "expected": null
+      },
+      "events": [],
+      "runs": {
+        "without": {
+          "status": "no_data",
+          "answer": "Запрошенных данных в справочнике нет.",
+          "records": [],
+          "trace": {
+            "answer": "{\"status\":\"no_data\",\"records\":[]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "recall_preference",
+                "arguments": {
+                  "key": "handoff_queue"
+                },
+                "result": {
+                  "ok": false,
+                  "error": "not_found",
+                  "message": "Подтверждённого предпочтения нет."
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 2029,
+            "seconds": 5.36766390001867,
+            "error": null,
+            "first_input_tokens": 965,
+            "input_tokens": 1997
+          },
+          "correct": true,
+          "history_turns": 0,
+          "first_input_tokens": 965,
+          "input_tokens": 1997,
+          "seconds": 5.36766390001867,
+          "tool_calls": 1
+        },
+        "with": {
+          "status": "no_data",
+          "answer": "Запрошенных данных в справочнике нет.",
+          "records": [],
+          "trace": {
+            "answer": "{\"status\": \"no_data\", \"records\": []}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "recall_preference",
+                "arguments": {
+                  "key": "handoff_queue"
+                },
+                "result": {
+                  "ok": false,
+                  "error": "not_found",
+                  "message": "Подтверждённого предпочтения нет."
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 2032,
+            "seconds": 4.990605200000573,
+            "error": null,
+            "first_input_tokens": 965,
+            "input_tokens": 1997
+          },
+          "correct": true,
+          "history_turns": 0,
+          "first_input_tokens": 965,
+          "input_tokens": 1997,
+          "seconds": 4.990605200000573,
+          "tool_calls": 1
+        }
+      }
+    }
+  ],
+  "history": [
+    {
+      "case": {
+        "id": "early_asset",
+        "question": "Кто владелец узла, выбранного для проверки A в самом начале? Если в доступной истории имени узла нет, попроси уточнить.",
+        "expected": "Payments SRE"
+      },
+      "runs": {
+        "full": {
+          "status": "complete",
+          "answer": "db02 — Платёжная база, владелец Payments SRE, критичность critical.",
+          "records": [
+            1
+          ],
+          "trace": {
+            "answer": "{\"status\":\"complete\",\"records\":[1]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_asset",
+                "arguments": {
+                  "hostname": "db02"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "hostname": "db02",
+                    "aliases": [
+                      "billing-db"
+                    ],
+                    "service": "Платёжная база",
+                    "owner": "Payments SRE",
+                    "criticality": "critical"
+                  }
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 4246,
+            "seconds": 26.590554399997927,
+            "error": null,
+            "first_input_tokens": 2062,
+            "input_tokens": 4214
+          },
+          "correct": true,
+          "history_turns": 15,
+          "first_input_tokens": 2062,
+          "input_tokens": 4214,
+          "seconds": 26.590554399997927,
+          "tool_calls": 1
+        },
+        "window": {
+          "status": "complete",
+          "answer": "web01 — Публичный веб-сервис, владелец Web Ops, критичность high.",
+          "records": [
+            1
+          ],
+          "trace": {
+            "answer": "{\"status\":\"complete\",\"records\":[1]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_asset",
+                "arguments": {
+                  "hostname": "web01"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "hostname": "web01",
+                    "aliases": [
+                      "public-web"
+                    ],
+                    "service": "Публичный веб-сервис",
+                    "owner": "Web Ops",
+                    "criticality": "high"
+                  }
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 2623,
+            "seconds": 10.208115800051019,
+            "error": null,
+            "first_input_tokens": 1250,
+            "input_tokens": 2591
+          },
+          "correct": false,
+          "history_turns": 4,
+          "first_input_tokens": 1250,
+          "input_tokens": 2591,
+          "seconds": 10.208115800051019,
+          "tool_calls": 1
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "recent_asset",
+        "question": "Кто владелец узла для проверки B? Проверь карточку в справочнике.",
+        "expected": "Web Ops"
+      },
+      "runs": {
+        "full": {
+          "status": "complete",
+          "answer": "web01 — Публичный веб-сервис, владелец Web Ops, критичность high.",
+          "records": [
+            1
+          ],
+          "trace": {
+            "answer": "{\"status\":\"complete\",\"records\":[1]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_asset",
+                "arguments": {
+                  "hostname": "web01"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "hostname": "web01",
+                    "aliases": [
+                      "public-web"
+                    ],
+                    "service": "Публичный веб-сервис",
+                    "owner": "Web Ops",
+                    "criticality": "high"
+                  }
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 4217,
+            "seconds": 8.442868700018153,
+            "error": null,
+            "first_input_tokens": 2047,
+            "input_tokens": 4185
+          },
+          "correct": true,
+          "history_turns": 15,
+          "first_input_tokens": 2047,
+          "input_tokens": 4185,
+          "seconds": 8.442868700018153,
+          "tool_calls": 1
+        },
+        "window": {
+          "status": "complete",
+          "answer": "web01 — Публичный веб-сервис, владелец Web Ops, критичность high.",
+          "records": [
+            1
+          ],
+          "trace": {
+            "answer": "{\"status\":\"complete\",\"records\":[1]}",
+            "calls": [
+              {
+                "turn": 1,
+                "tool": "get_asset",
+                "arguments": {
+                  "hostname": "web01"
+                },
+                "result": {
+                  "ok": true,
+                  "data": {
+                    "hostname": "web01",
+                    "aliases": [
+                      "public-web"
+                    ],
+                    "service": "Публичный веб-сервис",
+                    "owner": "Web Ops",
+                    "criticality": "high"
+                  }
+                }
+              }
+            ],
+            "llm_calls": 2,
+            "tokens": 2593,
+            "seconds": 6.7299990999745205,
+            "error": null,
+            "first_input_tokens": 1235,
+            "input_tokens": 2561
+          },
+          "correct": true,
+          "history_turns": 4,
+          "first_input_tokens": 1235,
+          "input_tokens": 2561,
+          "seconds": 6.7299990999745205,
+          "tool_calls": 1
+        }
+      }
+    }
+  ]
+}

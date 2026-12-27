@@ -27,6 +27,8 @@ class ToolRun:
     tokens: int = 0
     seconds: float = 0.0
     error: str | None = None
+    first_input_tokens: int = 0
+    input_tokens: int = 0
 
 
 async def direct_call(name, arguments):
@@ -34,10 +36,10 @@ async def direct_call(name, arguments):
 
 
 async def ask_with_tools(question, llm, definitions, execute, *, system=SYSTEM,
-                         max_calls=MAX_CALLS, number_results=False):
+                         max_calls=MAX_CALLS, number_results=False, history=()):
     tools = [{"type": "function", "function": definition} for definition in definitions]
     allowed = {definition["name"] for definition in definitions}
-    messages = [{"role": "system", "content": system}, {"role": "user", "content": question}]
+    messages = [{"role": "system", "content": system}, *history, {"role": "user", "content": question}]
     run = ToolRun()
     start = perf_counter()
     for turn in range(1, max_calls + 2):
@@ -49,6 +51,9 @@ async def ask_with_tools(question, llm, definitions, execute, *, system=SYSTEM,
             run.error = f"ошибка LLM API{f' ({status})' if status else ''}"
             break
         run.tokens += reply.prompt_tokens + reply.completion_tokens
+        run.input_tokens += reply.prompt_tokens
+        if turn == 1:
+            run.first_input_tokens = reply.prompt_tokens
         message = reply.message or {}
         calls = message.get("tool_calls", [])
         if not calls:
